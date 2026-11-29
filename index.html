@@ -407,6 +407,19 @@ section{scroll-margin-top:130px}
 
 #proposal{background:#fff;margin-top:20px}
 
+
+/* ---------- Wallet badges (decorative) ---------- */
+.wbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.wbtn{display:inline-flex;align-items:center;gap:9px;padding:7px 16px 7px 11px;color:#fff;line-height:1.05;text-align:left;border:1px solid rgba(255,255,255,.16);user-select:none}
+.wbtn.apple{background:#000;border-radius:11px}
+.wbtn.google{background:#202020;border-radius:999px}
+.wbtn svg{height:24px;width:auto;flex:none}
+.wbtn small{display:block;font-size:9px;font-weight:400;opacity:.95}
+.wbtn b{display:block;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.wbtns.col{flex-direction:column;gap:8px;margin-top:14px}
+.wbtns.col .wbtn{justify-content:center;padding:9px 14px}
+.wbtns.col .wbtn svg{height:22px}
+
 /* ---------- Responsive ---------- */
 @media (max-width:1060px){
   .proposal{grid-template-columns:1fr;justify-items:center}
@@ -550,6 +563,7 @@ section{scroll-margin-top:130px}
           <div class="tier-steps" id="tierSteps"></div>
           <div class="tier-info" id="tierInfo" aria-live="polite"></div>
           <p class="hint-click">Tap a card to bring it to the front</p>
+          <div class="wbtns " aria-label="Available in Apple Wallet and Google Wallet"><div class="wbtn apple"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="4" y="1" width="32" height="12" rx="3.5" fill="#3fa4dc"/><rect x="4" y="5" width="32" height="12" rx="3.5" fill="#ffb30f"/><rect x="4" y="8.5" width="32" height="12" rx="3.5" fill="#43c53f"/><rect x="4" y="12" width="32" height="12" rx="3.5" fill="#f2716a"/><path d="M0 16.5h13.5c2.2 0 3.2 3.2 6.5 3.2s4.3-3.2 6.5-3.2H40V25a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#dfdacd"/></svg><span><small>Add to</small><b>Apple Wallet</b></span></div><div class="wbtn google"><svg viewBox="0 0 30 26" aria-hidden="true"><rect x="2" y="0" width="26" height="12" rx="4" fill="#34a853"/><rect x="1" y="3.5" width="28" height="12" rx="4" fill="#fbbc04"/><rect x="0" y="7" width="30" height="12" rx="4" fill="#ea4335"/><path d="M0 13.5l20.5 4.2c1.6.3 3-.3 4-1.2L30 12.5V22a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#4285f4"/></svg><span><small>Add to</small><b>Google Wallet</b></span></div></div>
         </div>
       </div>
     </div>
@@ -693,7 +707,7 @@ section{scroll-margin-top:130px}
                   <b class="n">Maria Santos</b><small>Member since 2027</small>
                   <hr><div class="pts"><span data-pts>6</span> <small>points</small></div>
                 </div>
-                <button class="s-btn black" style="margin-top:12px" id="walletBtn">Add to Wallet</button>
+                <div class="wbtns col" aria-label="Available in Apple Wallet and Google Wallet"><div class="wbtn apple"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="4" y="1" width="32" height="12" rx="3.5" fill="#3fa4dc"/><rect x="4" y="5" width="32" height="12" rx="3.5" fill="#ffb30f"/><rect x="4" y="8.5" width="32" height="12" rx="3.5" fill="#43c53f"/><rect x="4" y="12" width="32" height="12" rx="3.5" fill="#f2716a"/><path d="M0 16.5h13.5c2.2 0 3.2 3.2 6.5 3.2s4.3-3.2 6.5-3.2H40V25a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5z" fill="#dfdacd"/></svg><span><small>Add to</small><b>Apple Wallet</b></span></div><div class="wbtn google"><svg viewBox="0 0 30 26" aria-hidden="true"><rect x="2" y="0" width="26" height="12" rx="4" fill="#34a853"/><rect x="1" y="3.5" width="28" height="12" rx="4" fill="#fbbc04"/><rect x="0" y="7" width="30" height="12" rx="4" fill="#ea4335"/><path d="M0 13.5l20.5 4.2c1.6.3 3-.3 4-1.2L30 12.5V22a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="#4285f4"/></svg><span><small>Add to</small><b>Google Wallet</b></span></div></div>
               </div>
 
               <!-- SCREEN: Rewards (personalised by Moment) -->
