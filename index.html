@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIVE VILAMOURA by Details — Product tour</title>
+<meta name="description" content="Don't just stay in Vilamoura. Live it. An interactive tour of the LIVE VILAMOURA loyalty programme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+<!-- =========================================================
+     STYLES
+     ========================================================= -->
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --gold:#A68240; --gold-d:#8a6a30; --bronze:#7a5a28;
+  --char:#333; --char-d:#2B2B2B; --beige:#F0E8D8; --app:#F5F5F5; --white:#fff;
+  --ink:#1d1d1f; --ink-2:#6e6e73; --line:#e6e3dc;
+  --t-taste:#d9d9db; --t-belong:#8e8e91; --t-bond:#555557; --t-legacy:#A68240; --t-excl:#7a5a28;
+  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --r-lg:24px; --r-md:16px;
+  --sh-1:0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(0,0,0,.04);
+  --sh-2:0 2px 4px rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.08),0 40px 80px -20px rgba(0,0,0,.12);
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Playfair Display","Didot","Bodoni 72",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:#fbfaf7;line-height:1.45;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* ---------- Wordmark: LIVE*VILAMOURA ---------- */
+.wm{font-family:var(--serif);font-weight:800;letter-spacing:.02em;white-space:nowrap;line-height:1}
+.wm sup{font-size:.62em;vertical-align:.55em;margin:0 .04em;font-weight:700}
+.wm .by{font-family:var(--sans);font-weight:500;color:var(--gold);font-size:.72em;letter-spacing:0;margin-left:.35em}
+
+/* ---------- Sections ---------- */
+section{padding:120px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.h2{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.025em;font-weight:700;margin:12px 0 16px}
+.lead{font-size:clamp(17px,1.6vw,21px);color:var(--ink-2);max-width:620px}
+.sec-head{text-align:center;margin-bottom:72px}
+.sec-head .lead{margin-inline:auto}
+.step{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;font-size:13px;margin-right:8px;vertical-align:middle}
+
+/* ---------- Reveal ---------- */
+.rv{opacity:0;transform:translateY(40px) scale(.98);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 26px;font-weight:700;font-size:15px;transition:transform .5s var(--spring),background .3s,box-shadow .5s var(--ease)}
+.btn:active{transform:scale(.96)}
+.btn-gold{background:var(--gold);color:#fff;box-shadow:0 8px 24px -8px rgba(166,130,64,.6)}
+.btn-gold:hover{background:var(--gold-d)}
+.btn-dark{background:var(--char-d);color:#fff}
+.btn-dark:hover{background:#000}
+
+/* =========================================================
+   1. HERO
+   ========================================================= */
+.site-body{display:grid;grid-template-columns:1fr 1.1fr;min-height:460px}
+.site-panel{background:var(--char);color:#fff;padding:56px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.site-panel h1{font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.02em}
+.site-panel h1 em{font-style:normal;color:var(--gold)}
+.site-panel p{margin-top:12px;color:#ddd;font-size:16px;max-width:380px}
+.site-panel .btn{border-radius:4px;align-self:flex-start;padding:16px 40px}
+.site-panel small{font-size:14px;color:#eee}
+.site-photo{position:relative;overflow:hidden;background:linear-gradient(135deg,#5a6b78,#c8b99a)}
+.site-photo img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;will-change:transform}
+
+.entry-row{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;margin-top:48px;align-items:start}
+.card{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-2);overflow:hidden;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.card.lift:hover{transform:translateY(-6px)}
+.booking-h{background:#ececee;padding:16px 24px;font-weight:700;font-size:15px;color:#444}
+.booking-b{padding:24px}
+.booking-b .dates{font-weight:600}
+.booking-b .sub{color:var(--ink-2);font-size:14px}
+.join-check{display:flex;gap:14px;align-items:center;background:var(--beige);padding:16px 18px;border-radius:12px;margin:20px 0;cursor:pointer;transition:background .4s var(--ease)}
+.join-check input{position:absolute;opacity:0;pointer-events:none}
+.join-check .box{flex:none;width:28px;height:28px;border-radius:6px;background:var(--gold);display:grid;place-items:center;transition:background .35s,transform .5s var(--spring)}
+.join-check .box svg{transition:transform .5s var(--spring),opacity .3s}
+.join-check input:not(:checked)+.box{background:#fff;box-shadow:inset 0 0 0 2px #c9bfa9}
+.join-check input:not(:checked)+.box svg{transform:scale(0);opacity:0}
+.join-check input:focus-visible+.box{outline:2px solid var(--gold);outline-offset:3px}
+.join-check:active .box{transform:scale(.88)}
+.join-check:has(input:not(:checked)){background:#f4f2ee}
+.join-check b{display:block}
+.join-check span.s{font-size:14px;color:#555}
+.booking-f{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.booking-f .msg{font-size:14px;color:var(--gold);font-weight:600;opacity:0;transform:translateY(6px);transition:.6s var(--ease)}
+.booking-f .msg.show{opacity:1;transform:none}
+.booking-f .btn{border-radius:6px}
+.btn.done{background:var(--gold)}
+.qr-card{text-align:center;padding:0 28px 32px;border-top:10px solid var(--gold)}
+.qr-card .wm{font-size:22px;color:#444;margin-top:28px}
+.qr-card .byl{color:var(--gold);font-size:14px;margin:6px 0 20px}
+.qr-card svg.qr{width:150px;height:150px;margin:0 auto 24px}
+.qr-card b{font-size:17px}
+.qr-card p{font-size:14px;color:#555}
+.caption{margin-top:40px;font-size:13px;color:var(--ink-2);border-top:2px solid #555;padding-top:10px}
+
+/* =========================================================
+   PHONE FRAME
+   ========================================================= */
+.phones{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;align-items:flex-start}
+.phone{--w:300px;width:var(--w);aspect-ratio:300/620;flex:none;background:#1a1a1a;border-radius:52px;padding:10px;position:relative;box-shadow:0 0 0 1.5px #3a3a3a inset,var(--sh-2);transition:transform .8s var(--ease)}
+.phone.lift:hover{transform:translateY(-8px)}
+.phone-in{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:var(--app);container-type:inline-size}
+.island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:32%;height:26px;background:#000;border-radius:20px;z-index:5}
+.status{position:absolute;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:4px 28px 0;font-size:14px;font-weight:700;z-index:4}
+.batt{width:24px;height:12px;border:1.5px solid currentColor;border-radius:3px;padding:1.5px;position:relative}
+.batt::before{content:"";display:block;height:100%;width:80%;background:currentColor;border-radius:1px}
+.screens{position:absolute;inset:0}
+.screen{position:absolute;inset:0;padding:54px 16px 92px;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:var(--app);transition:opacity .55s var(--ease),transform .65s var(--ease);opacity:0;transform:translateX(30px);pointer-events:none;visibility:hidden}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.screen.left{transform:translateX(-30px)}
+.screen.noTabs{padding-bottom:24px}
+.screen > img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:78px;background:rgba(245,245,245,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid #e2e2e2;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px 20px;z-index:6}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#8a8a8a;transition:color .3s,transform .4s var(--spring)}
+.tabbar button:active{transform:scale(.9)}
+.tabbar button.on{color:var(--gold);font-weight:700}
+.tabbar svg{width:24px;height:24px}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:36%;height:5px;border-radius:3px;background:#111;z-index:7}
+.phone-label{text-align:center;margin-top:18px;font-size:14px;color:var(--ink-2);font-weight:500}
+
+/* ---------- Screen UI ---------- */
+.s-h{display:flex;justify-content:space-between;align-items:center;margin:8px 4px 16px}
+.s-h h3{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:700}
+.pill-pts{background:var(--beige);color:var(--gold);font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;font-variant-numeric:tabular-nums;transition:transform .5s var(--spring)}
+.pill-pts.bump{transform:scale(1.15)}
+.s-card{background:#fff;border-radius:14px;box-shadow:var(--sh-1);padding:10px;display:flex;gap:12px;align-items:center;margin-bottom:12px;transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .5s}
+button.s-card{width:100%;text-align:left}
+button.s-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+button.s-card:active{transform:scale(.98)}
+.thumb{width:66px;height:66px;border-radius:6px;object-fit:cover;flex:none;background:linear-gradient(135deg,#d9cdb5,#9fb2bd)}
+.s-card .t{font-weight:800;font-size:13px;line-height:1.2}
+.s-card .m{font-size:11px;color:#666}
+.tag{display:inline-block;background:var(--beige);color:var(--gold);font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:3px}
+.cost{margin-left:auto;text-align:center;flex:none;min-width:52px}
+.cost b{display:block;color:var(--gold);font-size:20px}
+.cost small{font-size:9px;color:#666}
+.locked{opacity:.75}
+.locked .t,.locked .cost b{color:#999}
+.locked .thumb{filter:grayscale(1) blur(1px) brightness(1.1)}
+.lockwrap{position:relative;flex:none}
+.lockwrap::after{content:"";position:absolute;inset:0;margin:auto;width:22px;height:22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23222' d='M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1h1zm2 0h8V8a4 4 0 0 0-8 0v2z'/%3E%3C/svg%3E")}
+.s-btn{width:100%;padding:14px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .45s var(--spring),background .3s}
+.s-btn:active{transform:scale(.96)}
+.s-btn.gold{background:var(--gold);color:#fff}
+.s-btn.black{background:#000;color:#fff;border-radius:8px;padding:10px}
+.reco{font-size:11px;color:var(--gold);font-weight:700;margin:0 4px 12px}
+.prog{height:5px;background:#e5e5e5;border-radius:3px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px;transition:width 1.4s var(--ease)}
+
+/* onboarding */
+.join-screen{display:flex;flex-direction:column;gap:14px;padding-top:70px}
+.join-screen .wm{font-size:20px;text-align:center}
+.join-screen h3{font-size:26px;font-weight:800;text-align:center;letter-spacing:-.02em;margin-top:16px}
+.join-screen p{text-align:center;color:#666;font-size:13px}
+.field{background:#fff;border:1.5px solid #e2e2e2;border-radius:12px;padding:13px 14px;font:inherit;font-size:14px;width:100%;transition:border-color .3s}
+.field:focus{outline:none;border-color:var(--gold)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#e9e9e9;border-radius:10px;padding:3px;font-size:13px;font-weight:600}
+.seg button{padding:8px;border-radius:8px;transition:background .4s var(--ease)}
+.seg button.on{background:#fff;box-shadow:var(--sh-1)}
+.wallet-ok{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12px;color:var(--gold);font-weight:700}
+.wallet-ok i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(166,130,64,.2)}
+.err{color:#b3261e;font-size:12px;text-align:center;min-height:16px}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pf-top{text-align:center;margin:4px 0 18px}
+.pf-top .avatar{width:72px;height:72px;margin:0 auto 10px;font-size:26px}
+.pf-top b{font-size:18px}
+.pf-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px}
+.pf-block{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--sh-1)}
+.pf-block h4{font-size:13px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;border:1.5px solid #d6d6d6;background:#fff;transition:all .45s var(--spring)}
+.chip:active{transform:scale(.92)}
+.chip.add{border-style:dashed;color:var(--gold);border-color:var(--gold)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#fff}
+
+/* card screen */
+.mcard{background:#555;border-radius:16px;color:#fff;padding:18px 16px;text-align:center}
+.mcard .row{display:flex;justify-content:space-between;align-items:flex-start;text-align:left}
+.mcard .wm{font-size:15px}
+.mcard .byd{font-size:9px;color:#d8c49a}
+.mcard .tier{font-weight:800;font-size:12px}
+.mcard .qrbox{background:#fff;border-radius:10px;width:62%;margin:18px auto 14px;padding:10px}
+.mcard b.n{display:block;font-size:14px}
+.mcard small{color:#d8c49a;font-size:10px}
+.mcard hr{border:0;border-top:1px solid #ddd;margin:14px 6px}
+.mcard .pts{font-size:22px;font-weight:800}
+.mcard .pts small{font-size:12px;color:#fff}
+
+/* detail */
+.detail{padding:0 0 24px}
+.detail .hero-img{height:190px;width:100%;object-fit:cover;background:linear-gradient(135deg,#3b6aa0,#e8c9a0)}
+.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:#ccc}.dots i:first-child{background:var(--gold)}
+.detail .body{padding:6px 18px}
+.detail h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.detail .m{color:#666;font-size:12px}
+.detail p{font-size:13px;margin:18px 0}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:10px 0;border-bottom:1px solid #ddd;margin-bottom:16px}
+.back{position:absolute;top:56px;left:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);display:grid;place-items:center;z-index:3;transition:transform .4s var(--spring)}
+.back:active{transform:scale(.9)}
+.success{position:absolute;inset:0;background:rgba(245,245,245,.92);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease);z-index:8;text-align:center;padding:24px}
+.success.show{opacity:1;pointer-events:auto}
+.success .ring{width:84px;height:84px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transform:scale(.4);transition:transform .7s var(--spring)}
+.success.show .ring{transform:scale(1)}
+.success path{stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .6s .3s var(--ease)}
+.success.show path{stroke-dashoffset:0}
+.success b{font-size:18px}
+.success p{font-size:13px;color:#666}
+
+/* filters / personalised */
+.filters{display:flex;gap:6px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}
+.filters button{font-size:12px;font-weight:600;padding:7px 14px;border-radius:999px;border:1.5px solid #ccc;background:#fff;white-space:nowrap;transition:all .4s var(--ease)}
+.filters button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.picked{background:var(--beige);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.picked svg{flex:none;width:44px;height:34px}
+.picked b{font-size:12px;display:block;line-height:1.25}
+.picked small{font-size:10px;color:#555}
+.list{position:relative}
+.list .s-card.hide{display:none}
+
+/* =========================================================
+   TIER DECK
+   ========================================================= */
+.mc-grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.deck-wrap{display:flex;flex-direction:column;align-items:center;gap:24px}
+.deck{position:relative;width:min(340px,86vw);height:330px;perspective:1200px}
+.tier{position:absolute;left:0;right:0;top:0;height:210px;border-radius:18px;padding:16px 20px;color:#fff;font-weight:800;font-size:18px;letter-spacing:.02em;text-align:left;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);transition:transform .8s var(--ease),box-shadow .6s;transform:translateY(calc(var(--k)*30px));z-index:var(--z)}
+.tier .chipg{position:absolute;left:20px;bottom:70px;width:44px;height:32px;border-radius:4px;background:#d6c290;opacity:.9}
+.tier .wm{position:absolute;left:20px;bottom:24px;font-size:14px;font-weight:800}
+.tier .wm small{display:block;font-family:var(--sans);font-size:9px;font-weight:500;opacity:.8;margin-top:3px}
+.tier[data-t=taste]{background:var(--t-taste);color:#222}
+.tier[data-t=belong]{background:var(--t-belong)}
+.tier[data-t=bond]{background:var(--t-bond)}
+.tier[data-t=legacy]{background:var(--t-legacy)}
+.tier[data-t=exclusive]{background:var(--t-excl)}
+.deck.spread .tier{transform:translateY(calc(var(--k)*30px)) translateX(calc((var(--k) - 2)*14px)) rotate(calc((var(--k) - 2)*3deg))}
+.deck:hover .tier{transform:translateY(calc(var(--k)*30px)) translateX(calc((var(--k) - 2)*22px)) rotate(calc((var(--k) - 2)*5deg))}
+.tier.front{box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.tier-info{text-align:center;min-height:48px;max-width:340px}
+.tier-info b{font-size:20px}
+.tier-info p{color:var(--ink-2);font-size:14px}
+.tier-steps{display:flex;gap:6px;justify-content:center}
+.tier-steps button{width:28px;height:6px;border-radius:3px;background:#ddd;transition:background .4s,width .5s var(--ease)}
+.tier-steps button.on{background:var(--gold);width:44px}
+
+.proposal{display:grid;grid-template-columns:repeat(3,auto);gap:32px;justify-content:center}
+.proposal .phone-label b{color:var(--ink);display:block}
+footer{padding:48px 0 64px;text-align:center;color:var(--ink-2);font-size:13px;border-top:1px solid var(--line)}
+footer .wm{font-size:20px;color:var(--ink);display:block;margin-bottom:10px}
+
+/* =========================================================
+   PROTOTYPE BAR  (Website | App)
+   ========================================================= */
+.proto{position:sticky;top:0;z-index:100;background:rgba(22,22,24,.84);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);color:#fff}
+.proto .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:52px;gap:12px}
+.proto .tag-l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a8a8ad;font-weight:600}
+.proto .tag-r{justify-self:end;font-size:12px;color:#8e8e93}
+.switch{position:relative;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
+.switch button{position:relative;z-index:1;padding:7px 24px;font-size:13px;font-weight:600;border-radius:999px;color:#cfcfd4;transition:color .45s var(--ease);display:flex;align-items:center;justify-content:center;gap:7px}
+.switch button[aria-selected=true]{color:#1d1d1f}
+.switch .knob{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:#fff;border-radius:999px;transition:transform .65s var(--ease)}
+.switch[data-mode=app] .knob{transform:translateX(100%)}
+.switch svg{width:15px;height:15px}
+
+.mode{animation:modeIn .9s var(--ease) both}
+.mode[hidden]{display:none}
+@keyframes modeIn{from{opacity:0;transform:translateY(28px) scale(.992)}to{opacity:1;transform:none}}
+section{scroll-margin-top:130px}
+.lnk{color:var(--gold);font-weight:700}
+.lnk:hover{text-decoration:underline}
+
+/* =========================================================
+   WEBSITE MODE
+   ========================================================= */
+.site-head{position:sticky;top:52px;z-index:60;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.site-head .wm{font-size:24px;color:#444}
+.site-head nav{display:flex;gap:26px;font-size:14px;color:#444;overflow-x:auto;scrollbar-width:none}
+.site-head nav::-webkit-scrollbar{display:none}
+.site-head nav a,.site-head nav button{white-space:nowrap;transition:color .35s var(--ease)}
+.site-head nav a:hover,.site-head nav button:hover{color:var(--gold)}
+.site-head nav a.active{color:var(--gold);font-weight:700}
+
+#hero{padding:0}
+#hero .site-body{min-height:min(80vh,660px)}
+#hero .site-panel{padding:64px 56px 64px max(24px,calc((100vw - 1180px)/2))}
+#hero .site-panel .btn{cursor:pointer}
+#hero .site-panel small a{border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:1px}
+
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.exp{border-radius:var(--r-lg);overflow:hidden;background:#fff;box-shadow:var(--sh-1);transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+.exp:hover{transform:translateY(-8px);box-shadow:var(--sh-2)}
+.exp .ph{aspect-ratio:4/5;overflow:hidden;background:linear-gradient(135deg,#d9cdb5,#9fb2bd)}
+.exp img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.exp:hover img{transform:scale(1.07)}
+.exp .tx{padding:16px 18px 20px}
+.exp b{display:block;font-size:16px;line-height:1.25}
+.exp .tx>span{font-size:13px;color:var(--ink-2)}
+.exp .pt{display:inline-block;margin-top:12px;background:var(--beige);color:var(--gold);font-weight:700;font-size:12px;padding:4px 12px;border-radius:999px}
+.sec-cta{text-align:center;margin-top:48px}
+
+.mom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mom{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:var(--r-lg);overflow:hidden;color:#fff;text-align:left;box-shadow:var(--sh-1);background:#8a8f95;transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
+.mom:hover{transform:translateY(-8px);box-shadow:var(--sh-2)}
+.mom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.mom:hover img{transform:scale(1.06)}
+.mom::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.68))}
+.mom-t{position:absolute;left:24px;right:24px;bottom:24px;z-index:2}
+.mom-t b{display:block;font-size:24px;letter-spacing:-.02em;margin:6px 0 2px}
+.mom-t span.m{font-size:14px;opacity:.85}
+
+.dark{background:#1b1b1d;color:#fff}
+.dark .lead{color:#a1a1a6}
+.dark .tier-info p{color:#a1a1a6}
+.dark .tier-steps button{background:#48484a}
+.dark .tier-steps button.on{background:var(--gold)}
+.tier-grid{display:grid;grid-template-columns:1fr auto;gap:96px;align-items:center}
+.tier-grid .h2{margin-top:12px}
+.tier-list{list-style:none;margin-top:28px;display:grid;gap:10px;color:#a1a1a6;font-size:15px}
+.tier-list li{display:flex;gap:12px;align-items:center}
+.tier-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none}
+.hint-click{font-size:13px;color:#8e8e93;text-align:center}
+
+.entry-row .qr-card{width:100%;cursor:pointer;background:#fff}
+.qr-card .tap{display:inline-block;margin-top:14px;font-size:12px;color:var(--gold);font-weight:700}
+.msg .lnk{margin-left:6px}
+
+/* =========================================================
+   APP MODE
+   ========================================================= */
+#mode-app>.wrap{padding-top:36px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:80px;align-items:center;min-height:calc(100vh - 52px - 60px);padding-bottom:40px}
+.guide h1{font-size:clamp(36px,5vw,64px);line-height:1.03;letter-spacing:-.03em;font-weight:700;margin:12px 0 18px}
+.guide ol{list-style:none;margin-top:36px;display:grid;gap:4px;max-width:460px}
+.guide li button{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:11px 16px;border-radius:18px;transition:background .5s var(--ease),box-shadow .5s var(--ease),transform .5s var(--ease)}
+.guide li button:hover{background:rgba(0,0,0,.04)}
+.guide li button.on{background:#fff;box-shadow:var(--sh-1);transform:translateX(6px)}
+.guide li .n{flex:none;width:30px;height:30px;border-radius:50%;background:#e8e4da;color:#6e6e73;display:grid;place-items:center;font-size:13px;font-weight:700;transition:background .5s var(--ease),color .5s}
+.guide li button.on .n{background:var(--gold);color:#fff}
+.guide li b{display:block;font-size:15px}
+.guide li .d{font-size:13px;color:var(--ink-2)}
+.restart{margin-top:22px;font-size:14px;font-weight:700;color:var(--gold);display:inline-flex;gap:8px;align-items:center;padding:8px 4px}
+.restart:hover{color:var(--gold-d)}
+
+.phone-col{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center}
+.phone-col::before{content:"";position:absolute;inset:-10% -35%;background:radial-gradient(closest-side,rgba(166,130,64,.24),transparent 72%);z-index:-1;filter:blur(24px)}
+.stage .phone{--w:clamp(270px,calc((100vh - 190px)*.484),350px)}
+.phone-col .phone-label{min-height:22px;transition:opacity .4s}
+
+.phone .toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,12px);background:rgba(29,29,31,.92);color:#fff;font-size:12px;font-weight:600;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease),transform .5s var(--ease);z-index:9;white-space:nowrap}
+.phone .toast.show{opacity:1;transform:translate(-50%,0)}
+.status{transition:color .4s}
+.phone.dark-status .status{color:#fff}
+
+.join-hero{margin:-54px -16px 4px;height:206px;position:relative;display:grid;place-items:center;text-align:center;color:#fff;background:#4a5560}
+.join-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.join-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.55))}
+.join-hero>div{position:relative;z-index:1;margin-top:18px}
+.join-hero .wm{font-size:22px}
+.join-hero small{display:block;font-size:12px;color:#e3cf9f;margin-top:6px}
+.join-screen{padding-top:0}
+.join-screen h3{margin-top:6px}
+.login-line{text-align:center;font-size:12px;color:#666;margin-top:4px}
+
+.mcard.mini{display:block;width:100%;text-align:left;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.mcard.mini:hover{transform:translateY(-3px);box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+.mcard.mini .pts{margin-top:18px}
+.mcard.mini .tap{font-size:11px;color:#d8c49a;display:block;margin-top:4px}
+.mcard .tier{text-transform:uppercase}
+.s-card.sel{box-shadow:0 0 0 2px var(--gold),var(--sh-1)}
+.s-card .chev{margin-left:auto;color:#bbb;flex:none}
+.sec-label{font-size:12px;font-weight:700;color:var(--ink-2);margin:18px 4px 10px}
+.pf-link{margin-top:4px}
+.mini-back{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:var(--gold);margin:4px 0 0 -2px}
+
+#proposal{background:#fff;margin-top:20px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1060px){
+  .proposal{grid-template-columns:1fr;justify-items:center}
+  .tier-grid{grid-template-columns:1fr;gap:48px;justify-items:center;text-align:center}
+  .tier-list li{justify-content:center}
+  .exp-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr;gap:48px;min-height:0}
+  .stage .phone-col{order:-1}
+  .guide{text-align:center}
+  .guide ol{margin-inline:auto;text-align:left}
+}
+@media (max-width:860px){
+  section{padding:80px 0}
+  .site-body{grid-template-columns:1fr}
+  .site-photo{min-height:280px}
+  #hero .site-panel{padding:44px 24px}
+  .entry-row{grid-template-columns:1fr}
+  .proto .tag-l,.proto .tag-r{display:none}
+  .proto .wrap{grid-template-columns:1fr;justify-items:center}
+  .site-head .wrap{height:60px}
+  .site-head .wm{font-size:17px}
+  .site-head nav{gap:16px;font-size:13px}
+  .mom-grid{grid-template-columns:1fr;max-width:420px;margin-inline:auto}
+  #mode-app>.wrap{padding-top:20px}
+}
+@media (max-width:520px){ .site-head .wm .by{display:none} .exp-grid{grid-template-columns:1fr 1fr;gap:12px} }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     PROTOTYPE BAR: switch between the Website and the App
+     ========================================================= -->
+<div class="proto">
+  <div class="wrap">
+    <span class="tag-l">Live Vilamoura · Prototype</span>
+    <div class="switch" id="modeSwitch" data-mode="site" role="tablist" aria-label="Preview mode">
+      <span class="knob"></span>
+      <button role="tab" data-mode="site" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Website
+      </button>
+      <button role="tab" data-mode="app" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>App
+      </button>
+    </div>
+    <span class="tag-r">Illustrative mock-up</span>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODE 1: WEBSITE
+     ========================================================= -->
+<div class="mode" id="mode-site">
+  <header class="site-head">
+    <div class="wrap">
+      <a href="#hero" class="wm" aria-label="LIVE VILAMOURA by Details">LIVE<sup>*</sup>VILAMOURA<span class="by">by Details</span></a>
+      <nav aria-label="Programme website (mock)">
+        <a href="#w-experiences">Experiences</a>
+        <a href="#w-moments">Moments</a>
+        <a href="#w-tiers">Rewards</a>
+        <a href="#w-hotels">Hotels</a>
+        <button data-open-app="join">Sign in</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="site-body">
+      <div class="site-panel">
+        <div>
+          <h1>Don't just stay in Vilamoura.<br><em>Live it.</em></h1>
+          <p>Earn points across hotels, golf and dining, and turn them into local experiences</p>
+        </div>
+        <button class="btn btn-gold" data-open-app="join">JOIN FOR FREE</button>
+        <small><a href="#w-hotels">Choose your hotel and book on its site →</a></small>
+      </div>
+      <div class="site-photo">
+        <!-- PLACEHOLDER PHOTO: yacht marina -->
+        <img data-parallax src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=1400&q=75" alt="Couple walking along the Vilamoura marina beside a luxury yacht">
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCES -->
+  <section id="w-experiences">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="eyebrow">Experiences</div>
+        <h2 class="h2">Points become<br>local experiences.</h2>
+        <p class="lead">Boat trips, golf, fine dining and more, offered by the best local partners and unlocked with the points you earn.</p>
+      </div>
+      <div class="exp-grid">
+        <article class="exp rv" style="--i:0"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1500627964684-141351970a7f?auto=format&fit=crop&w=700&q=70" alt="Couple on a boat at sunset"></div><div class="tx"><b>Plus One | Sunset Boat Trip</b><span>AlgarExperience</span><br><span class="pt">4 pts</span></div></article>
+        <article class="exp rv" style="--i:1"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=700&q=70" alt="Mini-golf course"></div><div class="tx"><b>1 Free Child Entry | Mini-golf</b><span>Family Golf Park</span><br><span class="pt">3 pts/person</span></div></article>
+        <article class="exp rv" style="--i:2"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=70" alt="Fine dining table"></div><div class="tx"><b>Chef's Table</b><span>Old Course Clubhouse</span><br><span class="pt">8 pts/person</span></div></article>
+        <article class="exp rv" style="--i:3"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=70" alt="Wine tasting"></div><div class="tx"><b>Wine tasting upgrade</b><span>Quinta da Tôr</span><br><span class="pt">3 pts/person</span></div></article>
+      </div>
+      <div class="sec-cta rv"><button class="btn btn-dark" data-open-app="rewards">See rewards in the app</button></div>
+    </div>
+  </section>
+
+  <!-- MOMENTS -->
+  <section id="w-moments" style="background:#fff">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="eyebrow">Moments</div>
+        <h2 class="h2">Every trip is a Moment.</h2>
+        <p class="lead">Members plan a Family holiday, Golf with friends or a Weekend for two, and the programme picks the rewards that fit.</p>
+      </div>
+      <div class="mom-grid">
+        <button class="mom rv" style="--i:0" data-open-app="moments"><img loading="lazy" src="https://images.unsplash.com/photo-1559599746-8823b38544c6?auto=format&fit=crop&w=800&q=70" alt="Family on a marina"><div class="mom-t"><span class="tag">Upcoming</span><b>Family holiday</b><span class="m">Jul 2027 · 4 people</span></div></button>
+        <button class="mom rv" style="--i:1" data-open-app="moments"><img loading="lazy" src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=800&q=70" alt="Golf course"><div class="mom-t"><b>Golf with friends</b><span class="m">Oct 2027 · 4 golfers</span></div></button>
+        <button class="mom rv" style="--i:2" data-open-app="moments"><img loading="lazy" src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=800&q=70" alt="Couple on the beach"><div class="mom-t"><b>Weekend for two</b><span class="m">Feb 2028 · couple</span></div></button>
+      </div>
+      <div class="sec-cta rv"><button class="btn btn-gold" data-open-app="moments">Plan a Moment in the app</button></div>
+    </div>
+  </section>
+
+  <!-- TIERS (dark) -->
+  <section id="w-tiers" class="dark">
+    <div class="wrap">
+      <div class="tier-grid">
+        <div class="rv">
+          <div class="eyebrow">Rewards &amp; membership</div>
+          <h2 class="h2">Five tiers.<br>Each stay unlocks more.</h2>
+          <p class="lead">Members start at Taste and move up as they stay, play and dine across Vilamoura.</p>
+          <ul class="tier-list"><li>Earn points on every stay, round and meal</li><li>Some rewards are visible but reserved for the next tier</li><li>Card lives in the Apple and Google wallet</li></ul>
+        </div>
+        <div class="deck-wrap rv" style="--i:2">
+          <div class="deck" id="deck" role="listbox" aria-label="Membership tiers"></div>
+          <div class="tier-steps" id="tierSteps"></div>
+          <div class="tier-info" id="tierInfo" aria-live="polite"></div>
+          <p class="hint-click">Tap a card to bring it to the front</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOTELS: two entry points -->
+  <section id="w-hotels">
+    <div class="wrap">
+      <div class="sec-head rv" style="margin-bottom:48px">
+        <div class="eyebrow">Hotels</div>
+        <h2 class="h2">Join at the moment of booking,<br>or on site.</h2>
+        <p class="lead">Guests can join for free while they book on a partner hotel's site, or by scanning a QR card at the hotel.</p>
+      </div>
+      <div class="entry-row" style="margin-top:0">
+        <!-- Hotel booking widget -->
+        <div class="card lift rv" style="--i:1">
+          <div class="booking-h">Details hotel · Book your stay</div>
+          <div class="booking-b">
+            <div class="dates">12 – 16 July · 2 adults, 2 children</div>
+            <div class="sub">Family room with breakfast</div>
+            <label class="join-check">
+              <input type="checkbox" id="joinBox" checked>
+              <span class="box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+              <span><b>Join Live Vilamoura for free</b><span class="s">and earn points on this stay</span></span>
+            </label>
+            <div class="booking-f">
+              <span class="msg" id="bookMsg" aria-live="polite"></span>
+              <button class="btn btn-dark" id="confirmBtn">Confirm booking</button>
+            </div>
+          </div>
+        </div>
+        <!-- On-site QR card (QR is a placeholder) -->
+        <button class="card lift qr-card rv" style="--i:2" data-open-app="join" aria-label="Simulate scanning the QR code: opens the app">
+          <div class="wm">LIVE<sup>*</sup>VILAMOURA</div>
+          <div class="byl">by Details</div>
+          <svg class="qr" data-qr="join" role="img" aria-label="QR code placeholder"></svg>
+          <b>Scan to join for free</b>
+          <p>and start living the destination</p>
+          <span class="tap">Tap to simulate a scan →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =========================================================
+     MODE 2: APP
+     ========================================================= -->
+<div class="mode" id="mode-app" hidden>
+  <div class="wrap">
+    <div class="stage">
+      <div class="guide">
+        <div class="eyebrow">Try the app</div>
+        <h1>Live it,<br>in your pocket.</h1>
+        <p class="lead">A semi-interactive preview of the member app. Tap through the phone, or jump straight to any screen.</p>
+        <ol id="guide">
+          <li><button data-go="join" class="on"><span class="n">1</span><span><b>Join for free</b><span class="d">Email or phone, wallet active at once</span></span></button></li>
+          <li><button data-go="profile"><span class="n">2</span><span><b>Profile</b><span class="d">Completed progressively, whenever they like</span></span></button></li>
+          <li><button data-go="home"><span class="n">3</span><span><b>Home</b><span class="d">Card, next Moment, picked rewards</span></span></button></li>
+          <li><button data-go="moments"><span class="n">4</span><span><b>Moments</b><span class="d">Tap one to personalise the rewards</span></span></button></li>
+          <li><button data-go="card"><span class="n">5</span><span><b>Member card</b><span class="d">QR, tier and points, ready for the wallet</span></span></button></li>
+          <li><button data-go="rewards"><span class="n">6</span><span><b>Rewards</b><span class="d">Filter, open a reward and redeem</span></span></button></li>
+        </ol>
+        <button class="restart" id="restartBtn">↺ Restart demo</button>
+      </div>
+
+      <div class="phone-col">
+        <div class="phone" id="appPhone" data-phone="app">
+          <div class="phone-in">
+            <div class="island"></div><div class="status"><span>9:41</span><span class="batt"></span></div>
+            <div class="screens">
+
+              <!-- SCREEN: Join for free -->
+              <div class="screen noTabs active" id="screen-join">
+                <div class="join-hero">
+                  <img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?auto=format&fit=crop&w=700&q=70" alt="">
+                  <div><div class="wm">LIVE<sup>*</sup>VILAMOURA</div><small>by Details</small></div>
+                </div>
+                <div class="join-screen">
+                  <h3>Join for free</h3>
+                  <div class="seg" role="tablist">
+                    <button class="on" data-mode="email" role="tab" aria-selected="true">Email</button>
+                    <button data-mode="phone" role="tab" aria-selected="false">Phone</button>
+                  </div>
+                  <label for="joinInput" style="position:absolute;left:-9999px">Email or phone</label>
+                  <input class="field" id="joinInput" type="email" value="maria.santos@email.com" autocomplete="off">
+                  <div class="err" id="joinErr" aria-live="polite"></div>
+                  <button class="s-btn gold" id="createBtn">Create account</button>
+                  <div class="wallet-ok"><i></i>Points wallet active</div>
+                  <p class="login-line">Already a member? <button class="lnk" data-goto="home">Log in</button></p>
+                </div>
+              </div>
+
+              <!-- SCREEN: My profile -->
+              <div class="screen" id="screen-profile" data-tab="profile">
+                <div class="s-h"><h3>My profile</h3></div>
+                <div class="pf-top"><div class="avatar">M</div><b>Maria Santos</b><div style="font-size:12px;color:#666"><span data-tier>Belong</span> member</div></div>
+                <div class="pf-block">
+                  <div class="pf-meta"><span>Profile <span data-pct>50</span>% complete</span><span style="color:var(--gold)">+1 pt</span></div>
+                  <div class="prog"><i data-prog id="pfProg"></i></div>
+                </div>
+                <button class="s-card pf-link" data-goto="card"><div><div class="t">My member card</div><div class="m">QR code and points</div></div><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+                <div class="pf-block"><h4>Who do you travel with?</h4>
+                  <div class="chips" data-addchips><button class="chip add">+ Partner</button><button class="chip add">+ Children</button><button class="chip add">+ Friends</button></div></div>
+                <div class="pf-block"><h4>Interests</h4>
+                  <div class="chips" data-addchips><button class="chip add">+ Golf</button><button class="chip add">+ Dining</button><button class="chip add">+ Boat trips</button><button class="chip add">+ Wellness</button></div></div>
+                <div class="pf-block"><h4>Photo</h4><div class="chips" data-addchips><button class="chip add">+ Add</button></div></div>
+              </div>
+
+              <!-- SCREEN: Home -->
+              <div class="screen" id="screen-home" data-tab="home">
+                <div class="s-h"><h3>Hi, Maria</h3><div class="avatar">M</div></div>
+                <button class="mcard mini" data-goto="card">
+                  <div class="row"><div><div class="wm">LIVE<sup>*</sup>VILAMOURA</div><div class="byd">by Details</div></div><span class="tier" data-tier>Belong</span></div>
+                  <div class="pts"><span data-pts>6</span> <small>points</small></div>
+                  <span class="tap">Tap to open your card</span>
+                </button>
+                <div class="sec-label">Next Moment</div>
+                <button class="s-card" data-goto="moments"><img class="thumb" id="hmImg" src="https://images.unsplash.com/photo-1559599746-8823b38544c6?auto=format&fit=crop&w=200&q=60" alt=""><div><div class="t" id="hmTitle">Family holiday</div><div class="m" id="hmMeta">Jul 2027 · 4 people</div></div></button>
+                <div class="sec-label">Picked for you</div>
+                <button class="s-card" data-goto="rewards"><img class="thumb" id="hmRImg" src="https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=200&q=60" alt=""><div style="flex:1"><div class="t" id="hmRTitle">1 Free Child Entry | Mini-golf</div><div class="m" id="hmRMeta">Family Golf Park</div></div><div class="cost"><b id="hmRCost">3</b><small>pts/person</small></div></button>
+              </div>
+
+              <!-- SCREEN: My Moments -->
+              <div class="screen" id="screen-moments" data-tab="moments">
+                <div class="s-h"><h3>My Moments</h3><div class="avatar">M</div></div>
+                <button class="s-card sel" data-moment="family"><img class="thumb" src="https://images.unsplash.com/photo-1559599746-8823b38544c6?auto=format&fit=crop&w=200&q=60" alt="Family on a marina"><div><div class="t">Family holiday</div><div class="m">Jul 2027 · 4 people</div><span class="tag">Upcoming</span></div></button>
+                <button class="s-card" data-moment="golf"><img class="thumb" src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=200&q=60" alt="Golf course"><div><div class="t">Golf with friends</div><div class="m">Oct 2027 · 4 golfers</div></div></button>
+                <button class="s-card" data-moment="weekend"><img class="thumb" src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=200&q=60" alt="Couple on the beach"><div><div class="t">Weekend for two</div><div class="m">Feb 2028 · couple</div></div></button>
+                <div id="newMoments"></div>
+                <button class="s-btn gold" id="newMomentBtn" style="margin-top:6px">+ New Moment</button>
+              </div>
+
+              <!-- SCREEN: My card -->
+              <div class="screen" id="screen-card" data-tab="profile">
+                <button class="mini-back" data-goto="profile"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Profile</button>
+                <div class="s-h" style="margin-top:4px"><h3>My card</h3></div>
+                <div class="mcard">
+                  <div class="row"><div><div class="wm">LIVE<sup>*</sup>VILAMOURA</div><div class="byd">by Details</div></div><span class="tier" data-tier>Belong</span></div>
+                  <div class="qrbox"><svg data-qr="member" viewBox="0 0 29 29" role="img" aria-label="Member QR code placeholder"></svg></div>
+                  <b class="n">Maria Santos</b><small>Member since 2027</small>
+                  <hr><div class="pts"><span data-pts>6</span> <small>points</small></div>
+                </div>
+                <button class="s-btn black" style="margin-top:12px" id="walletBtn">Add to Wallet</button>
+              </div>
+
+              <!-- SCREEN: Rewards (personalised by Moment) -->
+              <div class="screen" id="screen-rewards" data-tab="rewards">
+                <div class="s-h"><h3>Rewards</h3><span class="pill-pts" id="ptsPill"><span data-pts>6</span> pts</span></div>
+                <div class="filters" id="rwFilters" role="toolbar" aria-label="Filter rewards">
+                  <button class="on" data-f="foryou">For you</button><button data-f="all">All rewards</button><button data-f="tier">Belong</button>
+                </div>
+                <div class="picked" id="rwPicked"></div>
+                <div class="list" id="rwList"></div>
+              </div>
+
+              <!-- SCREEN: Reward detail -->
+              <div class="screen noTabs detail" id="screen-detail" data-tab="rewards-detail">
+                <button class="back" id="backBtn" aria-label="Back to rewards"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <img class="hero-img" id="dtImg" src="https://images.unsplash.com/photo-1500627964684-141351970a7f?auto=format&fit=crop&w=700&q=70" alt="">
+                <div class="dots"><i></i><i></i><i></i></div>
+                <div class="body">
+                  <h3 id="dtTitle">Plus One | Sunset Boat Trip</h3>
+                  <div class="m" id="dtMeta">Partner experience · AlgarExperience</div>
+                  <p id="dtDesc">Buy one ticket and bring a plus one with you for free</p>
+                  <div class="kv"><span>Points</span><b id="dtCost">4</b></div>
+                  <button class="s-btn gold" id="redeemBtn">Redeem 4 points</button>
+                  <div class="err" id="redeemErr" aria-live="polite"></div>
+                </div>
+                <div class="success" id="success" role="status">
+                  <div class="ring"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+                  <b>Redeemed!</b><p>Show your card at <span id="sucWhere">AlgarExperience</span>.<br>Enjoy.</p>
+                  <button class="s-btn gold" id="doneBtn" style="width:auto;padding:10px 28px;margin-top:8px">Done</button>
+                </div>
+              </div>
+            </div>
+            <nav class="tabbar" aria-label="App tabs"></nav>
+            <div class="toast" id="toast" role="status"></div>
+            <div class="homebar"></div>
+          </div>
+        </div>
+        <p class="phone-label" id="appHint">Tap <b>Create account</b> to continue</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FROM MEMBER NEED TO PARTNER PROPOSAL -->
+  <section id="proposal">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <div class="eyebrow">From member need to partner proposal</div>
+        <h2 class="h2">One programme.<br>A different offer for every Moment.</h2>
+        <p class="lead">The Moment and the tier decide what each member sees first. Tap the filters.</p>
+      </div>
+      <div class="proposal" id="proposalPhones"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <span class="wm">LIVE<sup>*</sup>VILAMOURA<span class="by">by Details</span></span>
+  Illustrative mock-ups: programme website, hotel booking, on-site QR card and member app
+</footer>
+
+<!-- =========================================================
+     SCRIPT
+     ========================================================= -->
+<script>
+/* ---------------------------------------------------------
+   CONFIG: replace any HTML screen with a real screenshot.
+   Set a URL and that screen shows the image inside the phone.
+   (The guide on the left still jumps between screens.)
+   --------------------------------------------------------- */
+const SCREENS = {
+  "screen-join": "",
+  "screen-profile": "",
+  "screen-home": "",
+  "screen-moments": "",
+  "screen-card": "",
+  "screen-rewards": "",
+  "screen-detail": "",
+  "screen-family": "",
+  "screen-weekend": "",
+  "screen-golf": ""
+};
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- Icons for the tab bar ---------- */
+const ICONS = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+  moments:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+  rewards:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="15" r="5.5"/></svg>',
+  profile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6s7 2 7 6M19 7v6M16 10h6"/></svg>'
+};
+const TABS = ['home','moments','rewards','profile'];
+
+/* ---------- Fake QR generator (PLACEHOLDER: not a scannable code) ---------- */
+function drawQR(svg, seed) {
+  const n = 29; let s = [...seed].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) >>> 0;
+  const rnd = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const inFinder = (x, y) => [[0,0],[n-7,0],[0,n-7]].some(([fx,fy]) => x>=fx-1&&x<fx+8&&y>=fy-1&&y<fy+8);
+  let d = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!inFinder(x,y) && rnd() > .52) d += `M${x} ${y}h1v1h-1z`;
+  const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#000"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#000"/>`;
+  svg.setAttribute('viewBox', `0 0 ${n} ${n}`);
+  svg.innerHTML = `<path d="${d}" fill="#000"/>` + finder(0,0) + finder(n-7,0) + finder(0,n-7);
+}
+$$('svg[data-qr]').forEach(el => drawQR(el, el.dataset.qr));
+
+/* ---------- Count-up ---------- */
+function countUp(el, to, dur = 900) {
+  const from = +el.textContent || 0;
+  if (reduce) { el.textContent = to; return; }
+  const t0 = performance.now();
+  const tick = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(from + (to - from) * e); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+
+/* ---------- Scroll reveal + in-view triggers ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target; el.classList.add('in');
+  $$('[data-prog]', el).forEach(p => setTimeout(() => p.style.width = p.style.getPropertyValue('--to') || '50%', 200));
+  $$('[data-count]', el).forEach(c => countUp(c, +c.dataset.count));
+  io.unobserve(el);
+}), { threshold: .15, rootMargin: '0px 0px -8% 0px' });
+
+/* =========================================================
+   SHARED DATA: Moments, personas and rewards
+   ========================================================= */
+const U = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=200&q=60`;
+const P = [
+  { key:'family', id:'screen-family', pts:6, tier:'Belong', label:'Family holiday', title:'Picked for your family holiday', sub:'4 people · Belong member', when:'Jul 2027 · 4 people', img:'photo-1559599746-8823b38544c6', icon:'family',
+    items:[['1 Free Child Entry | Mini-golf','Family Golf Park',3,'photo-1587174486073-ae5e5cff23aa'],['Kids free on catamaran','AlgarExperience',3,'photo-1544551763-46a013bb70d5'],['Free family daily pass','Unlocks at Bond',6,'photo-1507525428034-b723cf961d3e','Bond'],['Beach umbrella and 2 loungers','Unlocks at Bond',4,'photo-1519046904884-53103b34b206','Bond'],['Free Dessert','Details Restaurant',1,'photo-1551024506-0bccd828d307',null,true]] },
+  { key:'weekend', id:'screen-weekend', pts:9, tier:'Belong', label:'Weekend for two', title:'Picked for your weekend for two', sub:'2 people · Belong member', when:'Feb 2028 · couple', img:'photo-1529634806980-85c3dd6d34ac', icon:'couple',
+    items:[['Wine tasting upgrade','Quinta da Tôr',3,'photo-1510812431401-41d2bd2722f3'],['Plus one sunset boat trip','AlgarExperience',4,'photo-1500627964684-141351970a7f'],['Plus one daily pass','Browns',4,'photo-1540555700478-4be289fbecef'],['Couples golf experience','Unlocks at Legacy',50,'photo-1535131749006-b7f58c99034b','Legacy'],['Free Dessert','Details Restaurant',1,'photo-1551024506-0bccd828d307',null,true]] },
+  { key:'golf', id:'screen-golf', pts:11, tier:'Bond', label:'Golf with friends', title:'Picked for your golf with friends', sub:'4 golfers · Bond member', when:'Oct 2027 · 4 golfers', img:'photo-1535131749006-b7f58c99034b', icon:'golf',
+    items:[['Second breakfast on us','Pinhal and Millennium',4,'photo-1533089860892-a7c6f0a88666'],["Chef's Table",'Old Course',5,'photo-1414235077428-338989a2e8c0'],['Plus one lesson (30 min)','Vilamoura Golf',6,'photo-1587174486073-ae5e5cff23aa'],['Free golf massage','Unlocks at Legacy',10,'photo-1544161515-4ab6ce6db874','Legacy'],['Free Dessert','Details Restaurant',1,'photo-1551024506-0bccd828d307',null,true]] }
+];
+const byKey = k => P.find(p => p.key === k);
+const ic = {
+  family:'<svg viewBox="0 0 44 34"><circle cx="9" cy="10" r="5" fill="#A68240"/><rect x="2" y="17" width="14" height="15" rx="4" fill="#A68240"/><circle cx="22" cy="10" r="5" fill="#555"/><rect x="15" y="17" width="14" height="15" rx="4" fill="#555"/><circle cx="34" cy="17" r="4" fill="#888"/><rect x="28" y="23" width="12" height="9" rx="3" fill="#888"/></svg>',
+  couple:'<svg viewBox="0 0 44 34"><path d="M22 2c-2-3-6-1-4 2l4 3 4-3c2-3-2-5-4-2z" fill="#A68240"/><circle cx="14" cy="13" r="5" fill="#A68240"/><rect x="7" y="20" width="14" height="13" rx="4" fill="#A68240"/><circle cx="29" cy="13" r="5" fill="#555"/><rect x="22" y="20" width="14" height="13" rx="4" fill="#555"/></svg>',
+  golf:'<svg viewBox="0 0 44 34"><path d="M30 2v22" stroke="#555" stroke-width="1.5"/><path d="M30 2l8 3-8 3z" fill="#A68240"/><circle cx="8" cy="16" r="4" fill="#555"/><rect x="2" y="22" width="12" height="11" rx="3" fill="#555"/><circle cx="18" cy="16" r="4" fill="#A68240"/><rect x="12" y="22" width="12" height="11" rx="3" fill="#A68240"/><circle cx="27" cy="18" r="3.5" fill="#888"/><rect x="22" y="23" width="10" height="10" rx="3" fill="#888"/></svg>'
+};
+const cardHTML = (it, k, interactive) => {
+  const [t, m, c, img, lock, extra] = it;
+  const tag = interactive && !lock ? 'button' : 'div';
+  return `<${tag} class="s-card ${lock ? 'locked' : ''} ${extra ? 'hide' : ''}" data-k="${k}" data-lock="${lock ? 1 : 0}" data-extra="${extra ? 1 : 0}" data-cost="${c}">
+    ${lock ? '<span class="lockwrap">' : ''}<img class="thumb" src="${U(img)}" alt="${t}" loading="lazy">${lock ? '</span>' : ''}
+    <div style="flex:1"><div class="t">${t}</div><div class="m" style="${lock ? 'font-weight:700;color:#222' : ''}">${m}</div></div>
+    <div class="cost"><b>${c}</b><small>pts/person</small></div>
+  </${tag}>`;
+};
+const shake = el => el && el.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}], {duration:300});
+
+/* ---------- Filters with FLIP animated reordering (used in app + proposal phones) ---------- */
+function wireFilters(fl, list) {
+  fl.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('button', fl).forEach(x => x.classList.toggle('on', x === b));
+    const cards = $$('.s-card', list), first = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
+    const f = b.dataset.f;
+    let sorted = [...cards];
+    if (f === 'foryou') sorted.sort((a, b) => a.dataset.k - b.dataset.k);
+    if (f === 'all') sorted.sort((a, b) => a.dataset.cost - b.dataset.cost);
+    if (f === 'tier') sorted.sort((a, b) => a.dataset.lock - b.dataset.lock || a.dataset.k - b.dataset.k);
+    sorted.forEach(c => { list.appendChild(c);
+      c.classList.toggle('hide', (f === 'foryou' && c.dataset.extra === '1') || (f === 'tier' && c.dataset.lock === '1')); });
+    if (reduce) return;
+    sorted.forEach(c => {
+      if (c.classList.contains('hide')) return;
+      const a = first.get(c), z = c.getBoundingClientRect();
+      if (!a.height) { c.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}], {duration:500,easing:'cubic-bezier(.22,1,.36,1)'}); return; }
+      const dy = a.top - z.top; if (dy) c.animate([{transform:`translateY(${dy}px)`},{transform:'none'}], {duration:650,easing:'cubic-bezier(.22,1,.36,1)'});
+    });
+  });
+}
+
+/* =========================================================
+   PHONE ENGINE: screens + tab bar
+   ========================================================= */
+const STATE = { p: P[0], pts: P[0].pts, item: null };
+
+function applyScreenImages() {
+  Object.entries(SCREENS).forEach(([id, url]) => {
+    const s = document.getElementById(id); if (!s || !url) return;
+    s.innerHTML = `<img class="shot" src="${url}" alt="App screen: ${id.replace('screen-','')}">`;
+    s.style.padding = 0;
+  });
+}
+function showScreen(phone, screen) {
+  if (!screen) return;
+  const cur = $('.screen.active', phone); if (cur === screen) return;
+  const all = $$('.screen', phone), back = all.indexOf(screen) < all.indexOf(cur);
+  screen.classList.toggle('left', back); screen.getBoundingClientRect();
+  if (cur) { cur.classList.remove('active'); cur.classList.toggle('left', !back); }
+  screen.classList.remove('left'); screen.classList.add('active'); screen.scrollTop = 0;
+  phone.classList.toggle('dark-status', screen.id === 'screen-join');
+  const tabbar = $('.tabbar', phone);
+  if (tabbar) {
+    const hide = screen.classList.contains('noTabs');
+    tabbar.style.opacity = hide ? 0 : 1; tabbar.style.pointerEvents = hide ? 'none' : 'auto';
+    const t = screen.dataset.tab;
+    $$('button', tabbar).forEach(b => { const on = b.dataset.tab === t; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
+  }
+  $$('[data-count]', screen).forEach(c => { c.textContent = 0; countUp(c, +c.dataset.count); });
+  $$('[data-pts]', screen).forEach(c => { c.textContent = 0; countUp(c, STATE.pts); });
+  phone.dispatchEvent(new CustomEvent('screen', { detail: screen.id }));
+}
+function buildTabbar(phone, active) {
+  const bar = $('.tabbar', phone); if (!bar) return;
+  bar.style.transition = 'opacity .4s';
+  bar.innerHTML = TABS.map(t => `<button data-tab="${t}" class="${t===active?'on':''}">${ICONS[t]}<span>${t[0].toUpperCase()+t.slice(1)}</span></button>`).join('');
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const target = $(`.screen[data-tab="${b.dataset.tab}"]`, phone);
+    if (target) showScreen(phone, target);
+    else { b.animate([{transform:'scale(1)'},{transform:'scale(.85)'},{transform:'scale(1)'}], {duration:350, easing:'cubic-bezier(.34,1.56,.64,1)'}); }
+  });
+}
+
+/* =========================================================
+   MODE SWITCH: Website <-> App
+   ========================================================= */
+const modes = { site: $('#mode-site'), app: $('#mode-app') };
+const sw = $('#modeSwitch');
+let appApi = null;
+function setMode(m, { instant = false } = {}) {
+  if (!modes[m]) m = 'site';
+  Object.entries(modes).forEach(([k, el]) => el.hidden = k !== m);
+  sw.dataset.mode = m;
+  $$('button', sw).forEach(b => b.setAttribute('aria-selected', b.dataset.mode === m));
+  document.title = m === 'app' ? 'LIVE VILAMOURA · App preview' : 'LIVE VILAMOURA by Details · Website preview';
+  history.replaceState(null, '', m === 'app' ? '#app' : location.pathname + location.search);
+  if (!instant) scrollTo({ top: 0, behavior: 'instant' });
+}
+function openApp(screen = 'join') {
+  const already = !modes.app.hidden;
+  setMode('app');
+  if (appApi) setTimeout(() => screen === 'join' ? appApi.restart() : appApi.go(screen), already ? 0 : 250);
+}
+$$('button', sw).forEach(b => b.addEventListener('click', () => { if (b.dataset.mode !== sw.dataset.mode) setMode(b.dataset.mode); }));
+document.addEventListener('click', e => { const o = e.target.closest('[data-open-app]'); if (o) openApp(o.dataset.openApp); });
+
+/* =========================================================
+   WEBSITE: booking widget, parallax, tier deck
+   ========================================================= */
+const joinBox = $('#joinBox'), confirmBtn = $('#confirmBtn'), bookMsg = $('#bookMsg');
+confirmBtn.addEventListener('click', () => {
+  if (confirmBtn.classList.contains('done')) return;
+  confirmBtn.innerHTML = '<span class="spinner"></span>';
+  setTimeout(() => {
+    confirmBtn.classList.add('done'); confirmBtn.textContent = 'Booked ✓';
+    bookMsg.innerHTML = joinBox.checked
+      ? 'Welcome to Live Vilamoura · 4 pts on this stay <button class="lnk" data-open-app="profile">Open the app →</button>'
+      : 'Booking confirmed';
+    bookMsg.classList.add('show');
+    setTimeout(() => { confirmBtn.classList.remove('done'); confirmBtn.textContent = 'Confirm booking'; bookMsg.classList.remove('show'); }, 6000);
+  }, 900);
+});
+
+const par = $('[data-parallax]');
+if (!reduce && par) {
+  let ticking = false;
+  addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => {
+    const r = par.parentElement.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) par.style.transform = `translate3d(0,${(r.top + r.height/2 - innerHeight/2) * -0.08}px,0)`;
+    ticking = false; }); }, { passive: true });
+}
+
+(() => {
+  const tiers = [
+    ['taste','Taste','Welcome tier. Earn on every stay, round and meal.'],
+    ['belong','Belong','Family and couple rewards unlock.'],
+    ['bond','Bond','Golf perks, daily passes and more partners.'],
+    ['legacy','Legacy','Signature experiences like couples golf.'],
+    ['exclusive','Exclusive','By invitation. The best of Vilamoura.']
+  ];
+  const deck = $('#deck'), steps = $('#tierSteps'), info = $('#tierInfo');
+  let order = tiers.map((_, i) => i);
+  deck.innerHTML = tiers.map(([k, name], i) => `<button class="tier" data-t="${k}" data-i="${i}" role="option" aria-label="${name} tier">${name.toUpperCase()}${i>=3?'<span class="chipg"></span><span class="wm">LIVE<sup>*</sup>VILAMOURA<small>by Details</small></span>':''}</button>`).join('');
+  steps.innerHTML = tiers.map(([, name]) => `<button aria-label="Show ${name}"></button>`).join('');
+  const layout = front => {
+    order = tiers.map((_, i) => i).filter(i => i !== front).concat(front);
+    $$('.tier', deck).forEach(el => {
+      const i = +el.dataset.i, k = order.indexOf(i);
+      el.style.setProperty('--k', k); el.style.setProperty('--z', k + 1);
+      el.classList.toggle('front', i === front); el.setAttribute('aria-selected', i === front);
+    });
+    $$('button', steps).forEach((b, i) => b.classList.toggle('on', i === front));
+    info.innerHTML = `<b>${tiers[front][1]}</b><p>${tiers[front][2]}</p>`;
+  };
+  layout(4);
+  deck.addEventListener('click', e => { const t = e.target.closest('.tier'); if (t) layout(+t.dataset.i); });
+  steps.addEventListener('click', e => { const b = e.target.closest('button'); if (b) layout($$('button', steps).indexOf(b)); });
+  new IntersectionObserver(([e]) => deck.classList.toggle('spread', e.isIntersecting), { threshold: .8 }).observe(deck);
+})();
+
+/* =========================================================
+   APP: one phone, full flow
+   ========================================================= */
+(() => {
+  const phone = $('#appPhone'); if (!phone) return;
+  buildTabbar(phone, 'home');
+  const tb = $('.tabbar', phone); tb.style.opacity = 0; tb.style.pointerEvents = 'none';
+  phone.classList.add('dark-status');
+
+  const toastEl = $('#toast'); let tt;
+  const toast = m => { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('show'), 2200); };
+  const go = name => showScreen(phone, $('#screen-' + name, phone));
+
+  let mode = 'email', pct = 50;
+  $$('[data-addchips] .chip', phone).forEach(c => c.dataset.l = c.textContent);
+
+  /* ----- state -> UI ----- */
+  const setPts = (v, animate = true) => {
+    STATE.pts = v;
+    $$('[data-pts]', phone).forEach(el => animate ? countUp(el, v, 700) : el.textContent = v);
+    const pill = $('#ptsPill'); if (pill && animate) { pill.classList.add('bump'); setTimeout(() => pill.classList.remove('bump'), 400); }
+  };
+  function renderHome() {
+    const p = STATE.p, r = p.items[0];
+    const set = (id, v) => { const el = $('#' + id); if (el) el.textContent = v; };
+    set('hmTitle', p.label); set('hmMeta', p.when); set('hmRTitle', r[0]); set('hmRMeta', r[1]); set('hmRCost', r[2]);
+    const i = $('#hmImg'); if (i) i.src = U(p.img);
+    const j = $('#hmRImg'); if (j) j.src = U(r[3]);
+  }
+  function renderRewards() {
+    const p = STATE.p, list = $('#rwList'); if (!list) return;
+    list.innerHTML = p.items.map((it, k) => cardHTML(it, k, true)).join('');
+    const pk = $('#rwPicked'); if (pk) pk.innerHTML = `${ic[p.icon]}<div><b>${p.title}</b><small>${p.sub}</small></div>`;
+    const fl = $('#rwFilters');
+    if (fl) { $$('button', fl).forEach(b => b.classList.toggle('on', b.dataset.f === 'foryou')); const t = $('[data-f="tier"]', fl); if (t) t.textContent = p.tier; }
+  }
+  function setPersona(p, animate = true) {
+    STATE.p = p; STATE.item = null;
+    $$('[data-tier]', phone).forEach(el => el.textContent = p.tier);
+    $$('[data-moment]', phone).forEach(el => el.classList.toggle('sel', el.dataset.moment === p.key));
+    setPts(p.pts, animate); renderHome(); renderRewards();
+  }
+  const f = $('#rwFilters'), l = $('#rwList'); if (f && l) wireFilters(f, l);
+  setPersona(P[0], false);
+
+  /* ----- onboarding ----- */
+  function submit() {
+    const input = $('#joinInput'), err = $('#joinErr'), btn = $('#createBtn'); if (!input) return;
+    const v = input.value.trim();
+    const ok = mode === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) : v.replace(/\D/g, '').length >= 9;
+    if (!ok) { err.textContent = mode === 'email' ? 'Enter a valid email' : 'Enter a valid phone number'; shake(input); return; }
+    err.textContent = ''; btn.innerHTML = '<span class="spinner"></span>';
+    setTimeout(() => { go('profile'); btn.textContent = 'Create account'; }, 800);
+  }
+
+  /* ----- rewards detail + redeem ----- */
+  function openDetail(k) {
+    const it = STATE.p.items[k]; if (!it) return; STATE.item = it;
+    const set = (id, v) => { const el = $('#' + id); if (el) el.textContent = v; };
+    set('dtTitle', it[0]); set('dtMeta', 'Partner experience · ' + it[1]); set('dtCost', it[2]); set('sucWhere', it[1]);
+    set('dtDesc', /^plus one/i.test(it[0]) ? 'Buy one ticket and bring a plus one with you for free' : `Enjoy this reward from ${it[1]}. Just show your Live Vilamoura card.`);
+    set('redeemBtn', `Redeem ${it[2]} points`); set('redeemErr', '');
+    const im = $('#dtImg'); if (im) im.src = `https://images.unsplash.com/${it[3]}?auto=format&fit=crop&w=700&q=70`;
+    const s = $('#success'); if (s) s.classList.remove('show');
+    go('detail');
+  }
+  function redeem() {
+    const it = STATE.item, btn = $('#redeemBtn'), err = $('#redeemErr'); if (!it || !btn) return;
+    if (STATE.pts < it[2]) { const n = it[2] - STATE.pts; err.textContent = `You need ${n} more pt${n > 1 ? 's' : ''}. Stay, play or dine to earn them.`; shake(btn); return; }
+    err.textContent = ''; btn.innerHTML = '<span class="spinner"></span>';
+    setTimeout(() => { $('#success').classList.add('show'); btn.textContent = `Redeem ${it[2]} points`; setPts(STATE.pts - it[2]); }, 700);
+  }
+
+  /* ----- restart ----- */
+  function restart() {
+    const s = $('#success'); if (s) s.classList.remove('show');
+    pct = 50; const pe = $('[data-pct]', phone); if (pe) pe.textContent = 50;
+    $$('[data-addchips] .chip', phone).forEach(c => { c.classList.remove('on'); c.textContent = c.dataset.l; });
+    mode = 'email'; const i = $('#joinInput'); if (i) { i.type = 'email'; i.value = 'maria.santos@email.com'; }
+    $$('.seg button', phone).forEach(b => { const on = b.dataset.mode === 'email'; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    const e = $('#joinErr'); if (e) e.textContent = '';
+    $$('#newMoments > *', phone).forEach(n => n.remove());
+    setPersona(P[0], false); go('join');
+  }
+  appApi = { go, restart };
+
+  /* ----- one delegated click handler: survives screens swapped for screenshots ----- */
+  const NEW = [['Spa retreat','Mar 2028 · 2 people','photo-1544161515-4ab6ce6db874'],['Birthday dinner','May 2028 · 6 people','photo-1414235077428-338989a2e8c0']];
+  let nm = 0;
+  phone.addEventListener('click', e => {
+    const T = e.target;
+    const g = T.closest('[data-goto]'); if (g) { go(g.dataset.goto); return; }
+    const m = T.closest('[data-moment]'); if (m) { setPersona(byKey(m.dataset.moment)); go('rewards'); return; }
+    const seg = T.closest('.seg button');
+    if (seg) { mode = seg.dataset.mode; const i = $('#joinInput');
+      $$('.seg button', phone).forEach(x => { x.classList.toggle('on', x === seg); x.setAttribute('aria-selected', x === seg); });
+      if (i) { i.type = mode === 'email' ? 'email' : 'tel'; i.value = mode === 'email' ? 'maria.santos@email.com' : '+351 912 345 678'; } return; }
+    if (T.closest('#createBtn')) { submit(); return; }
+    const chip = T.closest('[data-addchips] .chip');
+    if (chip) { const on = chip.classList.toggle('on');
+      chip.textContent = on ? chip.dataset.l.replace('+ ', '✓ ') : chip.dataset.l;
+      pct = Math.max(50, Math.min(100, pct + (on ? 6 : -6)));
+      const p = $('#pfProg'); if (p) p.style.width = pct + '%'; const pe = $('[data-pct]', phone); if (pe) countUp(pe, pct, 600); return; }
+    if (T.closest('#newMomentBtn')) {
+      const [t, mm, img] = NEW[nm++ % NEW.length];
+      const el = document.createElement('div'); el.className = 's-card';
+      el.innerHTML = `<img class="thumb" src="${U(img)}" alt="${t}"><div><div class="t">${t}</div><div class="m">${mm}</div><span class="tag">New</span></div>`;
+      $('#newMoments').appendChild(el);
+      el.animate([{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}], {duration:reduce?1:650,easing:'cubic-bezier(.22,1,.36,1)'});
+      el.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); return; }
+    if (T.closest('#walletBtn')) { const b = T.closest('#walletBtn'); b.textContent = 'Added ✓'; setTimeout(() => b.textContent = 'Add to Wallet', 2000); return; }
+    const rw = T.closest('#rwList button.s-card'); if (rw) { openDetail(+rw.dataset.k); return; }
+    const lk = T.closest('#rwList .s-card.locked'); if (lk) { shake(lk); toast('Reserved for the next tier'); return; }
+    if (T.closest('#redeemBtn')) { redeem(); return; }
+    if (T.closest('#backBtn')) { go('rewards'); return; }
+    if (T.closest('#doneBtn')) { $('#success').classList.remove('show'); go('rewards'); return; }
+  });
+  phone.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'joinInput') submit(); });
+
+  /* ----- guide + hint follow the phone ----- */
+  const HINTS = {
+    join:'Tap <b>Create account</b> to continue', profile:'Tap the <b>+</b> chips to complete the profile',
+    home:'Tap the card or a Moment', moments:'Tap a <b>Moment</b> to personalise the rewards',
+    card:'The member QR card, ready for the wallet', rewards:'Try the filters, then open a reward', detail:'<b>Redeem</b> to spend points'
+  };
+  const hint = $('#appHint'), guide = $$('#guide button');
+  phone.addEventListener('screen', e => {
+    const name = e.detail.replace('screen-', '');
+    if (name === 'profile') { const p = $('#pfProg'); if (p) { p.style.width = '0'; setTimeout(() => p.style.width = pct + '%', 350); } }
+    const step = name === 'detail' ? 'rewards' : name;
+    guide.forEach(b => b.classList.toggle('on', b.dataset.go === step));
+    if (hint) hint.innerHTML = HINTS[name] || '';
+  });
+  guide.forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+  $('#restartBtn').addEventListener('click', restart);
+})();
+
+/* =========================================================
+   APP: From member need to partner proposal (3 phones)
+   ========================================================= */
+(() => {
+  const wrap = $('#proposalPhones');
+  wrap.innerHTML = P.map((p, i) => `
+    <div class="rv" style="--i:${i}">
+      <div class="phone lift" data-phone="${p.id}">
+        <div class="phone-in">
+          <div class="island"></div><div class="status"><span>9:41</span><span class="batt"></span></div>
+          <div class="screens">
+            <!-- SCREEN: ${p.label} -->
+            <div class="screen active" id="${p.id}" data-tab="rewards">
+              <div class="s-h"><h3>Rewards</h3><span class="pill-pts"><span data-count="${p.pts}">0</span> pts</span></div>
+              <div class="filters" role="toolbar" aria-label="Filter rewards">
+                <button class="on" data-f="foryou">For you</button><button data-f="all">All rewards</button><button data-f="tier">${p.tier}</button>
+              </div>
+              <div class="picked">${ic[p.icon]}<div><b>${p.title}</b><small>${p.sub}</small></div></div>
+              <div class="list">${p.items.map((it, k) => cardHTML(it, k, false)).join('')}</div>
+            </div>
+          </div>
+          <nav class="tabbar" aria-label="App tabs"></nav>
+          <div class="homebar"></div>
+        </div>
+      </div>
+      <p class="phone-label"><b>${p.label}</b>${p.tier} member</p>
+    </div>`).join('');
+  $$('.phone', wrap).forEach(phone => { buildTabbar(phone, 'rewards'); wireFilters($('.filters', phone), $('.list', phone)); });
+})();
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+applyScreenImages();
+$$('.rv').forEach(el => io.observe(el));
+const navLinks = $$('.site-head nav a[href^="#"]');
+const secIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+$$('#mode-site section').forEach(s => secIO.observe(s));
+navLinks.forEach(a => a.classList.remove('active'));
+if (location.hash === '#app') setMode('app', { instant: true });
+</script>
+</body>
+</html>
