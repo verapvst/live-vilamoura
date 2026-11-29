@@ -436,8 +436,15 @@ section{scroll-margin-top:130px}
 .stay-item small{font-size:12px;color:var(--ink-2)}
 .stay-item .chev{margin-left:auto;color:#c4c0b6;flex:none;transition:transform .5s var(--ease),color .3s}
 .stay-item.on .chev{color:var(--gold);transform:translateX(3px)}
-.stay-detail{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:40px;position:sticky;top:150px}
-.stay-detail.swap>*{animation:detailIn .8s var(--ease) both;animation-delay:calc(var(--d,0)*70ms)}
+.stay-detail{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:0;overflow:hidden;position:sticky;top:150px}
+.stay-img{aspect-ratio:16/7;overflow:hidden;background:linear-gradient(135deg,#e9dfc8,#c9b98f);display:grid;place-items:center}
+.stay-img img{width:100%;height:100%;object-fit:cover}
+.stay-img .ph-mono{font-family:var(--serif);font-weight:800;font-size:72px;color:rgba(255,255,255,.85)}
+.stay-body{padding:30px 40px 36px}
+.stay-detail.swap .stay-img img,.stay-detail.swap .stay-img .ph-mono{animation:imgIn 1.2s var(--ease) both}
+@keyframes imgIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+.stay-item .th{flex:none;width:48px;height:48px;border-radius:12px;object-fit:cover;background:var(--beige)}
+.stay-detail.swap .stay-body>*{animation:detailIn .8s var(--ease) both;animation-delay:calc(var(--d,0)*70ms)}
 @keyframes detailIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .stay-detail .stars{color:var(--gold);letter-spacing:.18em;font-size:13px;font-weight:700}
 .stay-detail h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.025em;line-height:1.08;margin:8px 0 12px}
@@ -453,7 +460,10 @@ section{scroll-margin-top:130px}
 .stay-foot .btn{padding:15px 28px}
 .stay-hint{font-size:12px;color:var(--ink-2);margin-top:14px}
 .stay-note{text-align:center;font-size:13px;color:var(--ink-2);margin-top:36px;max-width:640px;margin-inline:auto}
-@media (max-width:900px){.stay{grid-template-columns:1fr}.stay-detail{position:relative;top:0;padding:28px}}
+@media (max-width:900px){.stay{grid-template-columns:1fr}.stay-detail{position:relative;top:0}.stay-body{padding:24px 24px 28px}}
+
+.entry-row.solo{grid-template-columns:1fr;justify-items:center}
+.entry-row.solo .qr-card{max-width:340px}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1060px){
@@ -625,28 +635,11 @@ section{scroll-margin-top:130px}
   <section id="w-hotels">
     <div class="wrap">
       <div class="sec-head rv" style="margin-bottom:48px">
-        <div class="eyebrow">Hotels</div>
+        <div class="eyebrow">Join</div>
         <h2 class="h2">Join at the moment of booking,<br>or on site.</h2>
         <p class="lead">Guests can join for free while they book on a partner hotel's site, or by scanning a QR card at the hotel.</p>
       </div>
-      <div class="entry-row" style="margin-top:0">
-        <!-- Hotel booking widget -->
-        <div class="card lift rv" style="--i:1">
-          <div class="booking-h">Details hotel · Book your stay</div>
-          <div class="booking-b">
-            <div class="dates">12 – 16 July · 2 adults, 2 children</div>
-            <div class="sub">Family room with breakfast</div>
-            <label class="join-check">
-              <input type="checkbox" id="joinBox" checked>
-              <span class="box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
-              <span><b>Join Live Vilamoura for free</b><span class="s">and earn points on this stay</span></span>
-            </label>
-            <div class="booking-f">
-              <span class="msg" id="bookMsg" aria-live="polite"></span>
-              <button class="btn btn-dark" id="confirmBtn">Confirm booking</button>
-            </div>
-          </div>
-        </div>
+      <div class="entry-row solo" style="margin-top:0">
         <!-- On-site QR card: real QR that opens this site in App mode -->
         <button class="card lift qr-card rv" style="--i:2" data-open-app="join" aria-label="Simulate scanning the QR code: opens the app">
           <div class="wm">LIVE<sup>*</sup>VILAMOURA</div>
@@ -1025,20 +1018,6 @@ document.addEventListener('click', e => { const o = e.target.closest('[data-open
 /* =========================================================
    WEBSITE: booking widget, parallax, tier deck
    ========================================================= */
-const joinBox = $('#joinBox'), confirmBtn = $('#confirmBtn'), bookMsg = $('#bookMsg');
-confirmBtn.addEventListener('click', () => {
-  if (confirmBtn.classList.contains('done')) return;
-  confirmBtn.innerHTML = '<span class="spinner"></span>';
-  setTimeout(() => {
-    confirmBtn.classList.add('done'); confirmBtn.textContent = 'Booked ✓';
-    bookMsg.innerHTML = joinBox.checked
-      ? 'Welcome to Live Vilamoura · 4 pts on this stay <button class="lnk" data-open-app="profile">Open the app →</button>'
-      : 'Booking confirmed';
-    bookMsg.classList.add('show');
-    setTimeout(() => { confirmBtn.classList.remove('done'); confirmBtn.textContent = 'Confirm booking'; bookMsg.classList.remove('show'); }, 6000);
-  }, 900);
-});
-
 const par = $('[data-parallax]');
 if (!reduce && par) {
   let ticking = false;
@@ -1085,30 +1064,30 @@ if (!reduce && par) {
   const H = 'https://www.hilton.com/en/hotels/faohihi-hilton-vilamoura-as-cascatas-golf-resort-and-spa/';
   const STAY = {
     hotels: [
-      { name:'Hilton Vilamoura As Cascatas', mono:'H', stars:5, sub:'Resort · next to Pinhal Golf', tags:['Families','Golfers'], from:'425€', desc:'A five-acre resort of landscaped gardens, built for families and golfers.', url:H,
+      { name:'Hilton Vilamoura As Cascatas', img:'assets/hilton.jpg', mono:'H', stars:5, sub:'Resort · next to Pinhal Golf', tags:['Families','Golfers'], from:'425€', desc:'A five-acre resort of landscaped gardens, built for families and golfers.', url:H,
         pts:['Next to the Pinhal Golf Course and its academy','Six pools with waterfalls, kids club and the largest spa in Portugal','Free shuttle to the marina and the beach'] },
-      { name:'As Cascatas Apartments', mono:'A', stars:5, sub:'Suites & apartments · 1–4 bedrooms', tags:['Families','Long stays'], from:null, desc:'Spacious apartments with kitchens and private balconies, inside the As Cascatas resort.',
+      { name:'As Cascatas Apartments', img:'assets/cascatas-apartments.jpg', mono:'A', stars:5, sub:'Suites & apartments · 1–4 bedrooms', tags:['Families','Long stays'], from:null, desc:'Spacious apartments with kitchens and private balconies, inside the As Cascatas resort.',
         url:'https://www.google.com/search?q=As+Cascatas+Apartments+Vilamoura+book',  /* TODO: replace with the official booking page */
         pts:['Free spa circuit and gym for direct bookings','Six pools, Kids Club and free sunbeds at Vilamoura Beach','Long-stay discounts from 7 nights'] },
       { name:'Dom Pedro Residences', mono:'D', stars:5, sub:'Beachfront apartments · 1–4 bedrooms', tags:['Families','Couples'], from:'674€', desc:'83 luxury beachfront apartments with 24h concierge, for up to 8 guests.', url:'https://www.dompedroresidencesvilamoura.com/',
         pts:['Direct beach access, 10 minutes on foot to the marina','Breakfast and groceries delivered to the apartment','Kids pool, playground, babysitting on request'] },
-      { name:'Dom Pedro Portobelo', mono:'P', stars:4, sub:'Aparthotel · by the marina', tags:['Families','Golfers'], from:'390€', desc:'138 apartments with hotel services, two minutes from the marina and three from the beach.', url:'https://www.portobelovilamoura.com/',
+      { name:'Dom Pedro Portobelo', img:'assets/portobelo.jpg', mono:'P', stars:4, sub:'Aparthotel · by the marina', tags:['Families','Golfers'], from:'390€', desc:'138 apartments with hotel services, two minutes from the marina and three from the beach.', url:'https://www.portobelovilamoura.com/',
         pts:['Free transfer to the Vilamoura golf courses','Kitchens, sofa beds, kids pool and a pool bar','Green Key hotel with a bar voucher for skipping housekeeping'] },
-      { name:'Hyatt Regency Vilamoura', mono:'R', stars:4, sub:'Hotel · 500 m from the marina', tags:['Families','Active'], from:null, desc:'A recently renovated four-star with 257 rooms and suites, family options and a full sports offer.', url:'https://www.hyatt.com/hyatt-regency/en-US/faorq-hyatt-regency-vilamoura-algarve',
+      { name:'Hyatt Regency Vilamoura', img:'assets/hyatt.jpg', mono:'R', stars:4, sub:'Hotel · 500 m from the marina', tags:['Families','Active'], from:null, desc:'A recently renovated four-star with 257 rooms and suites, family options and a full sports offer.', url:'https://www.hyatt.com/hyatt-regency/en-US/faorq-hyatt-regency-vilamoura-algarve',
         pts:['Indoor and outdoor pools, plus a spa with sauna and jacuzzi','Mini golf, padel, pickleball and beach volleyball','World of Hyatt member benefits'] },
-      { name:'Vilamoura Garden Hotel', mono:'G', stars:4, sub:'Boutique hotel · adults friendly', tags:['Couples','Adults'], from:'232€', desc:'A calm, elegant boutique stay in the heart of Vilamoura, designed for adults.', url:'https://www.vilamouragardenhotel.com/',
+      { name:'Vilamoura Garden Hotel', img:'assets/garden.jpg', mono:'G', stars:4, sub:'Boutique hotel · adults friendly', tags:['Couples','Adults'], from:'232€', desc:'A calm, elegant boutique stay in the heart of Vilamoura, designed for adults.', url:'https://www.vilamouragardenhotel.com/',
         pts:['7Seven Spa across the street','Free shuttle to the beach and the marina','Garden Café and Tapas Lounge Bar by the pool'] }
     ],
     golf: [
-      { name:'Old Course', mono:'O', stars:0, sub:'18 holes · since 1969', tags:['Heritage','Clubhouse'], from:'236€', price:'Green fee, 18 holes', desc:'Frank Pennink design among mature umbrella pines. "Heritage and Elegance since 1969".', url:'https://www.oldcoursevilamoura.com/', cta:'Book a tee time',
+      { name:'Old Course', img:'assets/old-course.jpg', mono:'O', stars:0, sub:'18 holes · since 1969', tags:['Heritage','Clubhouse'], from:'236€', price:'Green fee, 18 holes', desc:'Frank Pennink design among mature umbrella pines. "Heritage and Elegance since 1969".', url:'https://www.oldcoursevilamoura.com/', cta:'Book a tee time',
         pts:['Renovated clubhouse with a British-pub-inspired gastropub','Open to golfers and non-golfers','40% green fee discount with Vilamoura Golf Membership'] },
-      { name:'Millennium', mono:'M', stars:0, sub:'18 holes · lush, tree-lined', tags:['All levels','Twilight'], from:'136€', price:'Green fee, 18 holes', desc:'"Modern Design in a Lush Setting": playable and challenging for every level.', url:'https://www.vilamouragolf.com/en/', cta:'Book a tee time',
+      { name:'Millennium', img:'assets/millennium.jpg', mono:'M', stars:0, sub:'18 holes · lush, tree-lined', tags:['All levels','Twilight'], from:'136€', price:'Green fee, 18 holes', desc:'"Modern Design in a Lush Setting": playable and challenging for every level.', url:'https://www.vilamouragolf.com/en/', cta:'Book a tee time',
         pts:['Twilight rate (15:50 to 17:00) at 97€','Shared clubhouse with Laguna','Part of the three-course pass'] },
-      { name:'Pinhal', mono:'P', stars:0, sub:'18 holes · classic parkland', tags:['Academy','Families'], from:'142€', price:'Per person, 18 holes', desc:'"A Classic Design amidst Towering Pines", refined by Robert Trent Jones Sr.', url:'https://www.vilamouragolf.com/en/', cta:'Book a tee time',
+      { name:'Pinhal', img:'assets/pinhal.jpg', mono:'P', stars:0, sub:'18 holes · classic parkland', tags:['Academy','Families'], from:'142€', price:'Per person, 18 holes', desc:'"A Classic Design amidst Towering Pines", refined by Robert Trent Jones Sr.', url:'https://www.vilamouragolf.com/en/', cta:'Book a tee time',
         pts:['Golf lessons for kids and teenagers, couples packages','Driving range, short game area and putting green','85€ for 12–21 years old'] },
-      { name:'Laguna', mono:'L', stars:0, sub:'18 holes · links style', tags:['Variety','Water'], from:null, desc:'"A Distinctive Golfing Challenge": open, links-style fairways with strategic water.', url:'https://www.vilamouragolf.com/en/', cta:'Book a tee time',
+      { name:'Laguna', img:'assets/laguna.jpg', mono:'L', stars:0, sub:'18 holes · links style', tags:['Variety','Water'], from:null, desc:'"A Distinctive Golfing Challenge": open, links-style fairways with strategic water.', url:'https://www.vilamouragolf.com/en/', cta:'Book a tee time',
         pts:['Strategic water features ask for accuracy','Shared clubhouse with Millennium','Part of the three-course pass'] },
-      { name:'The Els Club Vilamoura', mono:'E', stars:0, sub:'18 holes · private', tags:['Private','Award-winning'], from:null, desc:'Ernie Els\' first European design, "Championship Golf at its finest".', url:'https://www.theelsclubvilamoura.com/', cta:'Visit website',
+      { name:'The Els Club Vilamoura', img:'assets/els-club.jpg', mono:'E', stars:0, sub:'18 holes · private', tags:['Private','Award-winning'], from:null, desc:'Ernie Els\' first European design, "Championship Golf at its finest".', url:'https://www.theelsclubvilamoura.com/', cta:'Visit website',
         pts:['World\'s Best Private Golf Club 2025','Access by Founder Member proposal or invitation','Stay and play with the Victoria Golf Resort'] }
     ]
   };
@@ -1117,21 +1096,24 @@ if (!reduce && par) {
   const host = u => u.includes('google.com') ? 'the hotel website' : new URL(u).hostname.replace(/^www\./, '');
   const stars = n => n ? '★'.repeat(n) : '';
   function renderList() {
-    list.innerHTML = STAY[cat].map((h, i) => `<li><button class="stay-item ${i === cur ? 'on' : ''}" data-i="${i}" aria-pressed="${i === cur}"><span class="mono">${h.mono}</span><span><b>${h.name}</b><small>${h.sub}</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></li>`).join('');
+    list.innerHTML = STAY[cat].map((h, i) => `<li><button class="stay-item ${i === cur ? 'on' : ''}" data-i="${i}" aria-pressed="${i === cur}">${h.img ? `<img class="th" src="${h.img}" alt="" loading="lazy">` : `<span class="mono">${h.mono}</span>`}<span><b>${h.name}</b><small>${h.sub}</small></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></li>`).join('');
   }
   function renderDetail(anim = true) {
     const h = STAY[cat][cur], d = (n) => `style="--d:${n}"`;
     detail.innerHTML = `
-      <div ${d(0)}><span class="stars">${stars(h.stars) || (cat === 'golf' ? 'GOLF COURSE' : '')}</span></div>
-      <h3 ${d(1)}>${h.name}</h3>
-      <p class="desc" ${d(2)}>${h.desc}</p>
-      <div class="tags" ${d(3)}>${h.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-      <ul ${d(4)}>${h.pts.map(p => `<li>${p}</li>`).join('')}</ul>
-      <div class="stay-foot" ${d(5)}>
-        <div class="stay-price">${h.from ? `<small>${h.price || 'From, per night'}</small><b>${h.from}</b>` : '<small>Rates on the property site</small>'}</div>
-        <a class="btn btn-gold" href="${h.url}" target="_blank" rel="noopener noreferrer">${h.cta || 'Book on the hotel site'} <span aria-hidden="true">↗</span></a>
-      </div>
-      <p class="stay-hint" ${d(6)}>Opens ${host(h.url)} in a new tab. ${cat === 'hotels' ? 'Tick “Join Live Vilamoura for free” when you book.' : ''}</p>`;
+      <div class="stay-img">${h.img ? `<img src="${h.img}" alt="${h.name}">` : `<span class="ph-mono">${h.mono}</span>`}</div>
+      <div class="stay-body">
+        <div ${d(0)}><span class="stars">${stars(h.stars) || (cat === 'golf' ? 'GOLF COURSE' : '')}</span></div>
+        <h3 ${d(1)}>${h.name}</h3>
+        <p class="desc" ${d(2)}>${h.desc}</p>
+        <div class="tags" ${d(3)}>${h.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        <ul ${d(4)}>${h.pts.map(p => `<li>${p}</li>`).join('')}</ul>
+        <div class="stay-foot" ${d(5)}>
+          <div class="stay-price">${h.from ? `<small>${h.price || 'From, per night'}</small><b>${h.from}</b>` : '<small>Rates on the property site</small>'}</div>
+          <a class="btn btn-gold" href="${h.url}" target="_blank" rel="noopener noreferrer">${h.cta || 'Book on the hotel site'} <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="stay-hint" ${d(6)}>Opens ${host(h.url)} in a new tab. ${cat === 'hotels' ? 'Tick “Join Live Vilamoura for free” when you book.' : ''}</p>
+      </div>`;
     if (anim && !reduce) { detail.classList.remove('swap'); void detail.offsetWidth; detail.classList.add('swap'); }
   }
   list.addEventListener('click', e => {
