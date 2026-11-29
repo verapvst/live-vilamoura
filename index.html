@@ -426,21 +426,21 @@ section{scroll-margin-top:130px}
 .seg2{display:inline-grid;grid-auto-flow:column;background:#ebe8e0;border-radius:999px;padding:4px}
 .seg2 button{padding:9px 30px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink-2);transition:background .5s var(--ease),color .5s,box-shadow .5s}
 .seg2 button.on{background:#fff;color:var(--ink);box-shadow:var(--sh-1)}
-.stay{display:grid;grid-template-columns:minmax(280px,400px) 1fr;gap:28px;align-items:start}
+.stay{display:grid;grid-template-columns:minmax(300px,370px) 1fr;gap:24px;align-items:start}
 .stay-list{list-style:none;display:grid;gap:10px}
 .stay-item{display:flex;width:100%;gap:14px;align-items:center;text-align:left;padding:15px 18px;border-radius:18px;background:#fff;box-shadow:var(--sh-1);border:1.5px solid transparent;transition:transform .6s var(--ease),box-shadow .6s var(--ease),border-color .4s}
-.stay-item:hover{transform:translateX(5px)}
-.stay-item.on{border-color:var(--gold);box-shadow:var(--sh-2);transform:translateX(5px)}
+.stay-item:hover{box-shadow:var(--sh-2)}
+.stay-item.on{border-color:var(--gold);box-shadow:var(--sh-2)}
 .stay-item .mono{flex:none;width:42px;height:42px;border-radius:12px;background:var(--beige);color:var(--gold);display:grid;place-items:center;font-weight:800;font-family:var(--serif);font-size:17px}
 .stay-item b{display:block;font-size:15px;line-height:1.2}
 .stay-item small{font-size:12px;color:var(--ink-2)}
 .stay-item .chev{margin-left:auto;color:#c4c0b6;flex:none;transition:transform .5s var(--ease),color .3s}
 .stay-item.on .chev{color:var(--gold);transform:translateX(3px)}
 .stay-detail{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:0;overflow:hidden;position:sticky;top:150px}
-.stay-img{aspect-ratio:16/7;overflow:hidden;background:linear-gradient(135deg,#e9dfc8,#c9b98f);display:grid;place-items:center}
+.stay-img{aspect-ratio:10/3;overflow:hidden;background:linear-gradient(135deg,#e9dfc8,#c9b98f);display:grid;place-items:center}
 .stay-img img{width:100%;height:100%;object-fit:cover}
 .stay-img .ph-mono{font-family:var(--serif);font-weight:800;font-size:72px;color:rgba(255,255,255,.85)}
-.stay-body{padding:30px 40px 36px}
+.stay-body{padding:26px 36px 32px}
 .stay-detail.swap .stay-img img,.stay-detail.swap .stay-img .ph-mono{animation:imgIn 1.2s var(--ease) both}
 @keyframes imgIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
 .stay-item .th{flex:none;width:48px;height:48px;border-radius:12px;object-fit:cover;background:var(--beige)}
@@ -1069,9 +1069,9 @@ if (!reduce && par) {
       { name:'As Cascatas Apartments', img:'assets/cascatas-apartments.jpg', mono:'A', stars:5, sub:'Suites & apartments · 1–4 bedrooms', tags:['Families','Long stays'], from:null, desc:'Spacious apartments with kitchens and private balconies, inside the As Cascatas resort.',
         url:'https://www.google.com/search?q=As+Cascatas+Apartments+Vilamoura+book',  /* TODO: replace with the official booking page */
         pts:['Free spa circuit and gym for direct bookings','Six pools, Kids Club and free sunbeds at Vilamoura Beach','Long-stay discounts from 7 nights'] },
-      { name:'Dom Pedro Residences', mono:'D', stars:5, sub:'Beachfront apartments · 1–4 bedrooms', tags:['Families','Couples'], from:'674€', desc:'83 luxury beachfront apartments with 24h concierge, for up to 8 guests.', url:'https://www.dompedroresidencesvilamoura.com/',
+      { name:'Dom Pedro Residences', img:'assets/dom-pedro-residences.jpg', pos:'center 68%', mono:'D', stars:5, sub:'Beachfront apartments · 1–4 bedrooms', tags:['Families','Couples'], from:'674€', desc:'83 luxury beachfront apartments with 24h concierge, for up to 8 guests.', url:'https://www.dompedroresidencesvilamoura.com/',
         pts:['Direct beach access, 10 minutes on foot to the marina','Breakfast and groceries delivered to the apartment','Kids pool, playground, babysitting on request'] },
-      { name:'Dom Pedro Portobelo', img:'assets/portobelo.jpg', mono:'P', stars:4, sub:'Aparthotel · by the marina', tags:['Families','Golfers'], from:'390€', desc:'138 apartments with hotel services, two minutes from the marina and three from the beach.', url:'https://www.portobelovilamoura.com/',
+      { name:'Portobelo Vilamoura', img:'assets/portobelo.jpg', mono:'P', stars:4, sub:'Aparthotel · by the marina', tags:['Families','Golfers'], from:'390€', desc:'138 apartments with hotel services, two minutes from the marina and three from the beach.', url:'https://www.portobelovilamoura.com/',
         pts:['Free transfer to the Vilamoura golf courses','Kitchens, sofa beds, kids pool and a pool bar','Green Key hotel with a bar voucher for skipping housekeeping'] },
       { name:'Hyatt Regency Vilamoura', img:'assets/hyatt.jpg', mono:'R', stars:4, sub:'Hotel · 500 m from the marina', tags:['Families','Active'], from:null, desc:'A recently renovated four-star with 257 rooms and suites, family options and a full sports offer.', url:'https://www.hyatt.com/hyatt-regency/en-US/faorq-hyatt-regency-vilamoura-algarve',
         pts:['Indoor and outdoor pools, plus a spa with sauna and jacuzzi','Mini golf, padel, pickleball and beach volleyball','World of Hyatt member benefits'] },
@@ -1079,9 +1079,9 @@ if (!reduce && par) {
         pts:['7Seven Spa across the street','Free shuttle to the beach and the marina','Garden Café and Tapas Lounge Bar by the pool'] }
     ],
     golf: [
-      { name:'Old Course', img:'assets/old-course.jpg', mono:'O', stars:0, sub:'18 holes · since 1969', tags:['Heritage','Clubhouse'], from:'236€', price:'Green fee, 18 holes', desc:'Frank Pennink design among mature umbrella pines. "Heritage and Elegance since 1969".', url:'https://www.oldcoursevilamoura.com/', cta:'Book a tee time',
+      { name:'Old Course', pos:'center 62%', img:'assets/old-course.jpg', mono:'O', stars:0, sub:'18 holes · since 1969', tags:['Heritage','Clubhouse'], from:'236€', price:'Green fee, 18 holes', desc:'Frank Pennink design among mature umbrella pines. "Heritage and Elegance since 1969".', url:'https://www.oldcoursevilamoura.com/', cta:'Book a tee time',
         pts:['Renovated clubhouse with a British-pub-inspired gastropub','Open to golfers and non-golfers','40% green fee discount with Vilamoura Golf Membership'] },
-      { name:'Millennium', img:'assets/millennium.jpg', mono:'M', stars:0, sub:'18 holes · lush, tree-lined', tags:['All levels','Twilight'], from:'136€', price:'Green fee, 18 holes', desc:'"Modern Design in a Lush Setting": playable and challenging for every level.', url:'https://www.vilamouragolf.com/en/', cta:'Book a tee time',
+      { name:'Millennium', pos:'center 55%', img:'assets/millennium.jpg', mono:'M', stars:0, sub:'18 holes · lush, tree-lined', tags:['All levels','Twilight'], from:'136€', price:'Green fee, 18 holes', desc:'"Modern Design in a Lush Setting": playable and challenging for every level.', url:'https://www.vilamouragolf.com/en/', cta:'Book a tee time',
         pts:['Twilight rate (15:50 to 17:00) at 97€','Shared clubhouse with Laguna','Part of the three-course pass'] },
       { name:'Pinhal', img:'assets/pinhal.jpg', mono:'P', stars:0, sub:'18 holes · classic parkland', tags:['Academy','Families'], from:'142€', price:'Per person, 18 holes', desc:'"A Classic Design amidst Towering Pines", refined by Robert Trent Jones Sr.', url:'https://www.vilamouragolf.com/en/', cta:'Book a tee time',
         pts:['Golf lessons for kids and teenagers, couples packages','Driving range, short game area and putting green','85€ for 12–21 years old'] },
@@ -1093,15 +1093,15 @@ if (!reduce && par) {
     leisure: [
       { name:'Browns Sports Resort', img:'assets/browns.jpg', mono:'B', stars:0, sub:'Villas · padel, tennis, spa', tags:['Families','Sports'], from:null, desc:'Villas with private outdoor areas, 800 m from the Old Course, built around sport and wellbeing.', url:'https://www.brownssportsresort.com/en/', cta:'Book on the Browns site',
         pts:['1, 2 and 3-bedroom villas with their own private outdoor area','Padel, pickleball, tennis, squash, indoor gym and fitness studios','Heated pools, sauna and steam room, with perks for direct bookings'] },
-      { name:'Vilamoura Equestrian Centre', img:'assets/equestrian.jpg', mono:'E', stars:0, sub:'Show jumping · events', tags:['Events','Show jumping'], from:null, desc:'Vilamoura\'s new show-jumping centre and home of the GRANDPRIX Winter Tour.', url:'https://www.vilamouraworld.com/pt-pt/destino/centro-equestre/', cta:'Visit website',
+      { name:'Vilamoura Equestrian Centre', pos:'center 22%', img:'assets/equestrian.jpg', mono:'E', stars:0, sub:'Show jumping · events', tags:['Events','Show jumping'], from:null, desc:'Vilamoura\'s new show-jumping centre and home of the GRANDPRIX Winter Tour.', url:'https://www.vilamouraworld.com/pt-pt/destino/centro-equestre/', cta:'Visit website',
         pts:['20-week winter circuit, from October to April, up to CSI5*','Three sand arenas of 6,500 m² and a 14,000 m² grass main arena','More than 1,000 stables and a 3 km horse track'] },
       { name:'Vilamoura Marina', img:'assets/marina.jpg', mono:'M', stars:0, sub:'825 berths · boat trips', tags:['Boat trips','Nightlife'], from:'25€', price:'Activities from', desc:'The waterfront heart of Vilamoura, with boat trips, water sports, bars and live entertainment.', url:'https://www.marinadevilamoura.com/', cta:'Explore the marina',
         pts:['Boat trips, dolphin watching, diving and jet skiing','Restaurants, bars and nightlife by the water','Two minutes from Portobelo, free shuttle from Hilton'] }
     ],
     dining: [
-      { name:'My.Al.Mar Tapas by the Sea', img:'assets/my-al-mar.jpg', mono:'T', stars:0, sub:'Falésia Beach · May to October', tags:['Beach','Tapas'], from:'6€', price:'Tapas from', desc:'Tapas, salads and premium drinks with ocean views, just outside the hotel on Falésia Beach.', app:true, cta:'Reserve in the app',
+      { name:'My.Al.Mar Tapas by the Sea', pos:'center 70%', img:'assets/my-al-mar.jpg', mono:'T', stars:0, sub:'Falésia Beach · May to October', tags:['Beach','Tapas'], from:'6€', price:'Tapas from', desc:'Tapas, salads and premium drinks with ocean views, just outside the hotel on Falésia Beach.', app:true, cta:'Reserve in the app',
         pts:['Open every day, 10:00 to 17:30','Tapas, wraps, pizzas and desserts','Sunset drinks on the beach'] },
-      { name:'Old Course Gastropub', img:'assets/old-course.jpg', mono:'G', stars:0, sub:'Clubhouse · open to everyone', tags:['Post-round','Gastropub'], from:null, desc:'A renovated clubhouse with a British-pub-inspired menu, open to golfers and non-golfers.', app:true, cta:'Reserve in the app',
+      { name:'Old Course Gastropub', pos:'center 62%', img:'assets/old-course.jpg', mono:'G', stars:0, sub:'Clubhouse · open to everyone', tags:['Post-round','Gastropub'], from:null, desc:'A renovated clubhouse with a British-pub-inspired menu, open to golfers and non-golfers.', app:true, cta:'Reserve in the app',
         pts:['Full meals and light snacks after the round','Terrace over the practice green','Open to golfers and non-golfers'] },
       { name:'Brasa Coastal Steakhouse', img:'assets/hyatt.jpg', mono:'B', stars:0, sub:'Hyatt Regency Vilamoura', tags:['Steakhouse','Brunch'], from:null, desc:'The signature restaurant at Hyatt Regency Vilamoura, with a lobby bar and pool terrace.', url:'https://www.hyatt.com/hyatt-regency/en-US/faorq-hyatt-regency-vilamoura-algarve/dining', cta:'See dining',
         pts:['Brasa Bubble Brunch','Lume Lobby Bar and The Terrace Pool Bar','Seasonal Christmas and New Year\'s Eve menus'] },
@@ -1120,7 +1120,7 @@ if (!reduce && par) {
   function renderDetail(anim = true) {
     const h = STAY[cat][cur], d = (n) => `style="--d:${n}"`;
     detail.innerHTML = `
-      <div class="stay-img">${h.img ? `<img src="${h.img}" alt="${h.name}">` : `<span class="ph-mono">${h.mono}</span>`}</div>
+      <div class="stay-img">${h.img ? `<img src="${h.img}" alt="${h.name}" style="object-position:${h.pos || 'center'}">` : `<span class="ph-mono">${h.mono}</span>`}</div>
       <div class="stay-body">
         <div ${d(0)}><span class="stars">${stars(h.stars) || h.kind || KIND[cat] || ''}</span></div>
         <h3 ${d(1)}>${h.name}</h3>
