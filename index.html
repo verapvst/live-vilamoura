@@ -240,14 +240,30 @@ button.s-card:active{transform:scale(.98)}
 .deck-wrap{display:flex;flex-direction:column;align-items:center;gap:24px}
 .deck{position:relative;width:min(340px,86vw);height:330px;perspective:1200px}
 .tier{position:absolute;left:0;right:0;top:0;height:210px;border-radius:18px;padding:16px 20px;color:#fff;font-weight:800;font-size:18px;letter-spacing:.02em;text-align:left;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);transition:transform .8s var(--ease),box-shadow .6s;transform:translateY(calc(var(--k)*30px));z-index:var(--z)}
-.tier .chipg{position:absolute;left:20px;bottom:70px;width:44px;height:32px;border-radius:4px;background:#d6c290;opacity:.9}
-.tier .wm{position:absolute;left:20px;bottom:24px;font-size:14px;font-weight:800}
-.tier .wm small{display:block;font-family:var(--sans);font-size:9px;font-weight:500;opacity:.8;margin-top:3px}
-.tier[data-t=taste]{background:var(--t-taste);color:#222}
-.tier[data-t=belong]{background:var(--t-belong)}
-.tier[data-t=bond]{background:var(--t-bond)}
-.tier[data-t=legacy]{background:var(--t-legacy)}
-.tier[data-t=exclusive]{background:var(--t-excl)}
+.tier{overflow:hidden;padding:0;border:1px solid rgba(255,255,255,.22)}
+.tier::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.3) 47%,transparent 62%);transform:translateX(-70%);transition:transform 1.4s var(--ease);pointer-events:none;z-index:1}
+.tier.front::before,.tier:hover::before{transform:translateX(70%)}
+.tier::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 2px,transparent 2px 7px);pointer-events:none}
+.tier .tn{position:absolute;top:13px;right:20px;font-size:13px;letter-spacing:.18em;font-weight:800}
+.tier .wm{position:absolute;top:12px;left:20px;font-size:14px;font-weight:800}
+.tier .wm small{display:inline;font-family:var(--sans);font-size:9px;font-weight:500;opacity:.75;margin-left:6px;letter-spacing:0}
+.tier .chipg{position:absolute;left:20px;top:78px;width:44px;height:33px;border-radius:7px;background:linear-gradient(135deg,#f0e0b4,#b8985a 55%,#e3cf9b);box-shadow:inset 0 0 0 1px rgba(0,0,0,.22);overflow:hidden}
+.tier .chipg::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.3)}
+.tier .chipg::after{content:"";position:absolute;top:0;bottom:0;left:33%;width:34%;border:1px solid rgba(0,0,0,.3);border-top:0;border-bottom:0}
+.tier .nfc{position:absolute;left:76px;top:80px;width:26px;height:26px;opacity:.7}
+.tier .holder{position:absolute;left:20px;bottom:18px;font-size:14px;letter-spacing:.14em;font-weight:700;line-height:1.35}
+.tier .holder small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.04em;font-weight:500;opacity:.75}
+.tier .mno{position:absolute;right:20px;bottom:20px;font-size:11px;letter-spacing:.14em;font-weight:600;opacity:.75;font-variant-numeric:tabular-nums}
+.tier[data-t=taste]{background:linear-gradient(135deg,#f6f6f7,#d3d3d7 55%,#ebebed);color:#2a2a2c}
+.tier[data-t=belong]{background:linear-gradient(135deg,#c4c4c8,#8a8a8f 55%,#aeaeb2);color:#1f1f21}
+.tier[data-t=bond]{background:linear-gradient(135deg,#707073,#3a3a3c 60%,#59595b);color:#fff}
+.tier[data-t=legacy]{background:linear-gradient(135deg,#e0c387,#a68240 52%,#cfac66);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.tier[data-t=exclusive]{background:linear-gradient(135deg,#97743a,#53401f 55%,#7a5a28);color:#f3dda6;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.mcard[data-t=taste]{background:linear-gradient(135deg,#f6f6f7,#d3d3d7);color:#2a2a2c}
+.mcard[data-t=belong]{background:linear-gradient(135deg,#c4c4c8,#8a8a8f 60%,#aeaeb2);color:#1f1f21}
+.mcard[data-t=bond]{background:linear-gradient(135deg,#707073,#3a3a3c 60%,#59595b)}
+.mcard[data-t=taste] small,.mcard[data-t=belong] small,.mcard[data-t=taste] .byd,.mcard[data-t=belong] .byd,.mcard[data-t=taste] .tap,.mcard[data-t=belong] .tap{color:#4a4a4d}
+.mcard[data-t=taste] hr,.mcard[data-t=belong] hr{border-color:rgba(0,0,0,.25)}
 .deck.spread .tier{transform:translateY(calc(var(--k)*30px)) translateX(calc((var(--k) - 2)*14px)) rotate(calc((var(--k) - 2)*3deg))}
 .deck:hover .tier{transform:translateY(calc(var(--k)*30px)) translateX(calc((var(--k) - 2)*22px)) rotate(calc((var(--k) - 2)*5deg))}
 .tier.front{box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
@@ -958,7 +974,7 @@ if (!reduce && par) {
   ];
   const deck = $('#deck'), steps = $('#tierSteps'), info = $('#tierInfo');
   let order = tiers.map((_, i) => i);
-  deck.innerHTML = tiers.map(([k, name], i) => `<button class="tier" data-t="${k}" data-i="${i}" role="option" aria-label="${name} tier">${name.toUpperCase()}${i>=3?'<span class="chipg"></span><span class="wm">LIVE<sup>*</sup>VILAMOURA<small>by Details</small></span>':''}</button>`).join('');
+  deck.innerHTML = tiers.map(([k, name], i) => `<button class="tier" data-t="${k}" data-i="${i}" role="option" aria-label="${name} tier"><span class="wm">LIVE<sup>*</sup>VILAMOURA<small>by Details</small></span><span class="tn">${name.toUpperCase()}</span><span class="chipg"></span><svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 6c3 3.5 3 8.5 0 12M12.5 4c4.5 4.8 4.5 11.2 0 16M17 2c6 6 6 14 0 20"/></svg><span class="holder">MARIA SANTOS<small>Member since 2027</small></span><span class="mno">LV 0482 11${i}7</span></button>`).join('');
   steps.innerHTML = tiers.map(([, name]) => `<button aria-label="Show ${name}"></button>`).join('');
   const layout = front => {
     order = tiers.map((_, i) => i).filter(i => i !== front).concat(front);
@@ -1015,6 +1031,7 @@ if (!reduce && par) {
   function setPersona(p, animate = true) {
     STATE.p = p; STATE.item = null;
     $$('[data-tier]', phone).forEach(el => el.textContent = p.tier);
+    $$('.mcard', phone).forEach(m => m.dataset.t = p.tier.toLowerCase());
     $$('[data-moment]', phone).forEach(el => el.classList.toggle('sel', el.dataset.moment === p.key));
     setPts(p.pts, animate); renderHome(); renderRewards();
   }
