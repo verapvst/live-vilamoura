@@ -124,7 +124,7 @@ section{padding:120px 0}
 .screen.left{transform:translateX(-30px)}
 .screen.noTabs{padding-bottom:24px}
 .screen > img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tabbar{position:absolute;left:0;right:0;bottom:0;height:78px;background:rgba(245,245,245,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid #e2e2e2;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px 20px;z-index:6}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:78px;background:rgba(245,245,245,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid #e2e2e2;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px 20px;z-index:6}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#8a8a8a;transition:color .3s,transform .4s var(--spring)}
 .tabbar button:active{transform:scale(.9)}
 .tabbar button.on{color:var(--gold);font-weight:700}
@@ -426,8 +426,8 @@ section{scroll-margin-top:130px}
 .seg2{display:inline-grid;grid-auto-flow:column;background:#ebe8e0;border-radius:999px;padding:4px}
 .seg2 button{padding:9px 30px;border-radius:999px;font-weight:600;font-size:14px;color:var(--ink-2);transition:background .5s var(--ease),color .5s,box-shadow .5s}
 .seg2 button.on{background:#fff;color:var(--ink);box-shadow:var(--sh-1)}
-.stay{display:grid;grid-template-columns:minmax(300px,370px) 1fr;gap:24px;align-items:start}
-.stay-list{list-style:none;display:grid;gap:10px}
+.stay{display:grid;grid-template-columns:minmax(300px,370px) 1fr;gap:24px;align-items:stretch}
+.stay-list{list-style:none;display:grid;gap:10px;align-content:start}
 .stay-item{display:flex;width:100%;gap:14px;align-items:center;text-align:left;padding:15px 18px;border-radius:18px;background:#fff;box-shadow:var(--sh-1);border:1.5px solid transparent;transition:transform .6s var(--ease),box-shadow .6s var(--ease),border-color .4s}
 .stay-item:hover{box-shadow:var(--sh-2)}
 .stay-item.on{border-color:var(--gold);box-shadow:var(--sh-2)}
@@ -436,34 +436,60 @@ section{scroll-margin-top:130px}
 .stay-item small{font-size:12px;color:var(--ink-2)}
 .stay-item .chev{margin-left:auto;color:#c4c0b6;flex:none;transition:transform .5s var(--ease),color .3s}
 .stay-item.on .chev{color:var(--gold);transform:translateX(3px)}
-.stay-detail{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:0;overflow:hidden;position:sticky;top:150px}
-.stay-img{aspect-ratio:10/3;overflow:hidden;background:linear-gradient(135deg,#e9dfc8,#c9b98f);display:grid;place-items:center}
+.stay-detail{background:#fff;border-radius:var(--r-lg);box-shadow:var(--sh-2);padding:0;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.stay-img{height:120px;flex:none;overflow:hidden;background:linear-gradient(135deg,#e9dfc8,#c9b98f);display:grid;place-items:center}
 .stay-img img{width:100%;height:100%;object-fit:cover}
 .stay-img .ph-mono{font-family:var(--serif);font-weight:800;font-size:72px;color:rgba(255,255,255,.85)}
-.stay-body{padding:26px 36px 32px}
+.stay-body{padding:20px 30px 22px;flex:1;display:flex;flex-direction:column}
 .stay-detail.swap .stay-img img,.stay-detail.swap .stay-img .ph-mono{animation:imgIn 1.2s var(--ease) both}
 @keyframes imgIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
 .stay-item .th{flex:none;width:48px;height:48px;border-radius:12px;object-fit:cover;background:var(--beige)}
 .stay-detail.swap .stay-body>*{animation:detailIn .8s var(--ease) both;animation-delay:calc(var(--d,0)*70ms)}
 @keyframes detailIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .stay-detail .stars{color:var(--gold);letter-spacing:.18em;font-size:13px;font-weight:700}
-.stay-detail h3{font-size:clamp(26px,3vw,38px);letter-spacing:-.025em;line-height:1.08;margin:8px 0 12px}
-.stay-detail .desc{color:var(--ink-2);font-size:16px;max-width:520px}
-.stay-detail .tags{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 4px}
+.stay-detail h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.025em;line-height:1.1;margin:4px 0 8px}
+.stay-detail .desc{color:var(--ink-2);font-size:14.5px;max-width:520px}
+.stay-detail .tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
 .stay-detail .tags .tag{margin:0;font-size:11px;padding:4px 12px}
-.stay-detail ul{list-style:none;display:grid;gap:12px;margin:22px 0 30px}
-.stay-detail li{display:flex;gap:12px;font-size:15px;line-height:1.4}
+.stay-detail ul{list-style:none;display:grid;gap:8px;margin:14px 0 16px}
+.stay-detail li{display:flex;gap:12px;font-size:14px;line-height:1.4}
 .stay-detail li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:8px}
-.stay-foot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+.stay-foot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
 .stay-price small{display:block;font-size:12px;color:var(--ink-2)}
 .stay-price b{font-size:24px;letter-spacing:-.02em}
-.stay-foot .btn{padding:15px 28px}
-.stay-hint{font-size:12px;color:var(--ink-2);margin-top:14px}
+.stay-foot .btn{padding:12px 24px}
+.stay-hint{font-size:12px;color:var(--ink-2);margin-top:10px}
 .stay-note{text-align:center;font-size:13px;color:var(--ink-2);margin-top:36px;max-width:640px;margin-inline:auto}
-@media (max-width:900px){.stay{grid-template-columns:1fr}.stay-detail{position:relative;top:0}.stay-body{padding:24px 24px 28px}}
+@media (max-width:900px){.stay{grid-template-columns:1fr}.stay-body{padding:22px 22px 24px}}
 
 .entry-row.solo{grid-template-columns:1fr;justify-items:center}
 .entry-row.solo .qr-card{max-width:340px}
+.qr-card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.qr-card svg.qr{display:block;flex:none}
+.qr-card b{display:block}
+
+
+/* ---------- App: New Moment sheet + Discover ---------- */
+.sheet-back{position:absolute;inset:0;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .5s var(--ease);z-index:10}
+.sheet-back.open{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow-y:auto;scrollbar-width:none;background:#f5f5f5;border-radius:24px 24px 0 0;padding:8px 16px 28px;z-index:11;transform:translateY(105%);transition:transform .7s var(--ease);box-shadow:0 -12px 40px rgba(0,0,0,.2)}
+.sheet::-webkit-scrollbar{display:none}
+.sheet.open{transform:none}
+.sheet .grab{width:38px;height:5px;border-radius:3px;background:#cfcfcf;margin:4px auto 12px}
+.sheet-h{display:flex;justify-content:space-between;align-items:center}
+.sheet-h b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sheet-h .lnk{font-size:13px}
+.sheet p{font-size:12px;color:#666;margin:2px 0 14px}
+.sheet .s-card{margin-bottom:8px}
+.sheet .s-card .thumb{width:52px;height:52px}
+.sheet .s-card .st{margin-left:auto;font-size:12px;font-weight:700;color:var(--gold);flex:none}
+.sheet .s-card.added{opacity:.55;pointer-events:none}
+.sheet .s-card.added .st{color:#777}
+.thumb.mono{display:grid;place-items:center;font-family:var(--serif);font-weight:800;color:#fff;font-size:22px;background:linear-gradient(135deg,#d9cdb5,#a68240)}
+.pl-list{list-style:none;display:grid;gap:7px;margin:12px 0 16px}
+.pl-list li{display:flex;gap:10px;font-size:12px;line-height:1.35}
+.pl-list li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:6px}
+#plCta .s-btn{display:block;text-align:center}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1060px){
@@ -571,7 +597,7 @@ section{scroll-margin-top:130px}
         <ul class="stay-list" id="stayList"></ul>
         <article class="stay-detail" id="stayDetail" aria-live="polite"></article>
       </div>
-      <p class="stay-note rv">Bookings are completed on each partner's own website, or soon in the app. Live Vilamoura is a loyalty programme, not a travel agency. Prices are indicative (August tariffs).</p>
+      <p class="stay-note rv">Bookings are completed on each partner's own website, or soon in the app. <button class="lnk" data-open-app="discover">Open Discover in the app →</button> Live Vilamoura is a loyalty programme, not a travel agency. Prices are indicative (August tariffs).</p>
     </div>
   </section>
 
@@ -668,9 +694,10 @@ section{scroll-margin-top:130px}
           <li><button data-go="join" class="on"><span class="n">1</span><span><b>Join for free</b><span class="d">Email or phone, wallet active at once</span></span></button></li>
           <li><button data-go="profile"><span class="n">2</span><span><b>Profile</b><span class="d">Completed progressively, whenever they like</span></span></button></li>
           <li><button data-go="home"><span class="n">3</span><span><b>Home</b><span class="d">Card, next Moment, picked rewards</span></span></button></li>
-          <li><button data-go="moments"><span class="n">4</span><span><b>Moments</b><span class="d">Tap one to personalise the rewards</span></span></button></li>
+          <li><button data-go="moments"><span class="n">4</span><span><b>Moments</b><span class="d">Tap one to personalise, or add a new one</span></span></button></li>
           <li><button data-go="card"><span class="n">5</span><span><b>Member card</b><span class="d">QR, tier and points, ready for the wallet</span></span></button></li>
           <li><button data-go="rewards"><span class="n">6</span><span><b>Rewards</b><span class="d">Filter, open a reward and redeem</span></span></button></li>
+          <li><button data-go="discover"><span class="n">7</span><span><b>Discover</b><span class="d">Hotels, golf, leisure and dining, as on the website</span></span></button></li>
         </ol>
         <button class="restart" id="restartBtn">↺ Restart demo</button>
       </div>
@@ -765,6 +792,30 @@ section{scroll-margin-top:130px}
                 <div class="list" id="rwList"></div>
               </div>
 
+              <!-- SCREEN: Discover (mirrors the website's Discover section) -->
+              <div class="screen" id="screen-discover" data-tab="discover">
+                <div class="s-h"><h3>Discover</h3><div class="avatar">M</div></div>
+                <div class="filters" id="dcFilters" role="toolbar" aria-label="Category">
+                  <button class="on" data-dc="hotels">Hotels</button><button data-dc="golf">Golf</button><button data-dc="leisure">Leisure</button><button data-dc="dining">Dining</button>
+                </div>
+                <div class="list" id="dcList"></div>
+                <p class="reco" style="margin-top:12px">Bookings are made on each partner's own site.</p>
+              </div>
+
+              <!-- SCREEN: Place detail -->
+              <div class="screen noTabs detail" id="screen-place" data-tab="discover-detail">
+                <button class="back" id="plBack" aria-label="Back to Discover"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <img class="hero-img" id="plImg" src="" alt="">
+                <div class="body">
+                  <h3 id="plTitle"></h3>
+                  <div class="m" id="plMeta"></div>
+                  <p id="plDesc"></p>
+                  <ul class="pl-list" id="plList"></ul>
+                  <div id="plCta"></div>
+                  <div class="err" id="plHint" style="color:#666"></div>
+                </div>
+              </div>
+
               <!-- SCREEN: Reward detail -->
               <div class="screen noTabs detail" id="screen-detail" data-tab="rewards-detail">
                 <button class="back" id="backBtn" aria-label="Back to rewards"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -786,6 +837,13 @@ section{scroll-margin-top:130px}
               </div>
             </div>
             <nav class="tabbar" aria-label="App tabs"></nav>
+            <div class="sheet-back" id="sheetBack"></div>
+            <div class="sheet" id="sheet" role="dialog" aria-label="New Moment" aria-hidden="true">
+              <div class="grab"></div>
+              <div class="sheet-h"><b>New Moment</b><button id="sheetClose" class="lnk">Cancel</button></div>
+              <p>What are you planning?</p>
+              <div id="sheetList"></div>
+            </div>
             <div class="toast" id="toast" role="status"></div>
             <div class="homebar"></div>
           </div>
@@ -852,9 +910,10 @@ const ICONS = {
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
   moments:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
   rewards:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="15" r="5.5"/></svg>',
+  discover:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg>',
   profile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="8" r="4"/><path d="M3 20c0-4 3-6 7-6s7 2 7 6M19 7v6M16 10h6"/></svg>'
 };
-const TABS = ['home','moments','rewards','profile'];
+const TABS = ['home','moments','rewards','discover','profile'];
 
 /* ---------- Fake QR generator (PLACEHOLDER: not a scannable code) ---------- */
 function drawQR(svg, seed) {
@@ -1099,7 +1158,7 @@ if (!reduce && par) {
         pts:['Boat trips, dolphin watching, diving and jet skiing','Restaurants, bars and nightlife by the water','Two minutes from Portobelo, free shuttle from Hilton'] }
     ],
     dining: [
-      { name:'My.Al.Mar Tapas by the Sea', pos:'center 70%', img:'assets/my-al-mar.jpg', mono:'T', stars:0, sub:'Falésia Beach · May to October', tags:['Beach','Tapas'], from:'6€', price:'Tapas from', desc:'Tapas, salads and premium drinks with ocean views, just outside the hotel on Falésia Beach.', app:true, cta:'Reserve in the app',
+      { name:'My.Al.Mar Tapas by the Sea', pos:'center 100%', img:'assets/my-al-mar.jpg', mono:'T', stars:0, sub:'Falésia Beach · May to October', tags:['Beach','Tapas'], from:'6€', price:'Tapas from', desc:'Tapas, salads and premium drinks with ocean views, just outside the hotel on Falésia Beach.', app:true, cta:'Reserve in the app',
         pts:['Open every day, 10:00 to 17:30','Tapas, wraps, pizzas and desserts','Sunset drinks on the beach'] },
       { name:'Old Course Gastropub', pos:'center 62%', img:'assets/old-course.jpg', mono:'G', stars:0, sub:'Clubhouse · open to everyone', tags:['Post-round','Gastropub'], from:null, desc:'A renovated clubhouse with a British-pub-inspired menu, open to golfers and non-golfers.', app:true, cta:'Reserve in the app',
         pts:['Full meals and light snacks after the round','Terrace over the practice green','Open to golfers and non-golfers'] },
@@ -1109,6 +1168,7 @@ if (!reduce && par) {
         pts:['Waterfront dining and live entertainment','Concierge restaurant booking','Two minutes from Portobelo'] }
     ]
   };
+  window.STAY = STAY;
   const list = $('#stayList'), detail = $('#stayDetail'); if (!list) return;
   const KIND = { golf:'GOLF COURSE', leisure:'SPORTS & LEISURE', dining:'RESTAURANT' };
   let cat = 'hotels', cur = 0;
@@ -1230,15 +1290,68 @@ if (!reduce && par) {
     $$('.seg button', phone).forEach(b => { const on = b.dataset.mode === 'email'; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     const e = $('#joinErr'); if (e) e.textContent = '';
     $$('#newMoments > *', phone).forEach(n => n.remove());
+    added.clear(); MOMENT_TYPES.forEach((m, i) => m[3] && added.add(i)); openSheet(false); dcCat = 'hotels'; $$('#dcFilters button').forEach(b => b.classList.toggle('on', b.dataset.dc === 'hotels')); renderDiscover();
     setPersona(P[0], false); go('join');
   }
   appApi = { go, restart };
 
   /* ----- one delegated click handler: survives screens swapped for screenshots ----- */
-  const NEW = [['Spa retreat','Mar 2028 · 2 people','photo-1544161515-4ab6ce6db874'],['Birthday dinner','May 2028 · 6 people','photo-1414235077428-338989a2e8c0']];
-  let nm = 0;
+  /* ----- New Moment sheet: pick from the full menu of Moments ----- */
+  const MOMENT_TYPES = [
+    ['Family holiday','Jul 2027 · 4 people','photo-1559599746-8823b38544c6',true],
+    ['Golf with friends','Oct 2027 · 4 golfers','photo-1535131749006-b7f58c99034b',true],
+    ['Weekend for two','Feb 2028 · couple','photo-1529634806980-85c3dd6d34ac',true],
+    ['Spa retreat','Mar 2028 · 2 people','photo-1544161515-4ab6ce6db874'],
+    ['Birthday dinner','May 2028 · 6 people','photo-1414235077428-338989a2e8c0'],
+    ['Beach day','Jun 2028 · family','photo-1519046904884-53103b34b206'],
+    ['Sunset on the water','Jul 2028 · couple','photo-1500627964684-141351970a7f'],
+    ['Wine and dine','Sep 2028 · 4 people','photo-1510812431401-41d2bd2722f3'],
+    ['Padel and sports','Nov 2028 · 4 players','photo-1540555700478-4be289fbecef']
+  ];
+  const added = new Set(MOMENT_TYPES.map((m, i) => m[3] ? i : -1).filter(i => i >= 0));
+  const renderSheet = () => { const el = $('#sheetList'); if (!el) return;
+    el.innerHTML = MOMENT_TYPES.map((m, i) => `<button class="s-card sheet-opt ${added.has(i) ? 'added' : ''}" data-i="${i}"><img class="thumb" src="${U(m[2])}" alt=""><div><div class="t">${m[0]}</div><div class="m">${m[1]}</div></div><span class="st">${added.has(i) ? 'Added ✓' : '+ Add'}</span></button>`).join(''); };
+  const openSheet = open => { const sh = $('#sheet'), bk = $('#sheetBack'); if (!sh) return;
+    sh.classList.toggle('open', open); bk.classList.toggle('open', open); sh.setAttribute('aria-hidden', !open); if (open) { renderSheet(); sh.scrollTop = 0; } };
+  renderSheet();
+
+  /* ----- Discover: same data as the website's Discover section ----- */
+  let dcCat = 'hotels', dcIdx = 0;
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (_) { return 'the partner site'; } };
+  function renderDiscover() {
+    const list = $('#dcList'), data = window.STAY && window.STAY[dcCat]; if (!list || !data) return;
+    list.innerHTML = data.map((h, i) => `<button class="s-card" data-i="${i}">${h.img ? `<img class="thumb" src="${h.img}" alt="">` : `<div class="thumb mono">${h.mono}</div>`}<div style="flex:1"><div class="t">${h.name}</div><div class="m">${h.sub}</div></div><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>`).join('');
+  }
+  function openPlace(i) {
+    const h = window.STAY[dcCat][i]; if (!h) return; dcIdx = i;
+    const set = (id, v) => { const el = $('#' + id); if (el) el.textContent = v; };
+    set('plTitle', h.name); set('plMeta', h.sub); set('plDesc', h.desc);
+    const im = $('#plImg'); if (im) { im.src = h.img || ''; im.style.objectPosition = h.pos || 'center'; }
+    const ul = $('#plList'); if (ul) ul.innerHTML = h.pts.map(p => `<li>${p}</li>`).join('');
+    const cta = $('#plCta'); if (cta) cta.innerHTML = h.app
+      ? `<button class="s-btn gold" id="plReserve">${h.cta}</button>`
+      : `<a class="s-btn gold" href="${h.url}" target="_blank" rel="noopener noreferrer">${h.cta || 'Book on the hotel site'} ↗</a>`;
+    set('plHint', h.app ? 'No website: reservations happen here, in the app.' : `Opens ${host(h.url)}. Booking is completed on their site.`);
+    go('place');
+  }
+  renderDiscover();
+
   phone.addEventListener('click', e => {
     const T = e.target;
+    if (T.closest('#newMomentBtn')) { openSheet(true); return; }
+    if (T.closest('#sheetClose') || T.closest('#sheetBack')) { openSheet(false); return; }
+    const so = T.closest('.sheet-opt');
+    if (so) { const i = +so.dataset.i, [t, mm, img] = MOMENT_TYPES[i]; added.add(i); openSheet(false);
+      const el = document.createElement('div'); el.className = 's-card';
+      el.innerHTML = `<img class="thumb" src="${U(img)}" alt="${t}"><div><div class="t">${t}</div><div class="m">${mm}</div><span class="tag">New</span></div>`;
+      $('#newMoments').appendChild(el);
+      setTimeout(() => { el.animate([{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}], {duration:reduce?1:650,easing:'cubic-bezier(.22,1,.36,1)'});
+        el.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); toast(t + ' added'); }, 350); return; }
+    const dcf = T.closest('#dcFilters button');
+    if (dcf) { dcCat = dcf.dataset.dc; $$('#dcFilters button').forEach(b => b.classList.toggle('on', b === dcf)); renderDiscover(); return; }
+    const dci = T.closest('#dcList .s-card'); if (dci) { openPlace(+dci.dataset.i); return; }
+    if (T.closest('#plBack')) { go('discover'); return; }
+    if (T.closest('#plReserve')) { toast('Table requested · confirmation in the app'); return; }
     const g = T.closest('[data-goto]'); if (g) { go(g.dataset.goto); return; }
     const m = T.closest('[data-moment]'); if (m) { setPersona(byKey(m.dataset.moment)); go('rewards'); return; }
     const seg = T.closest('.seg button');
@@ -1251,13 +1364,6 @@ if (!reduce && par) {
       chip.textContent = on ? chip.dataset.l.replace('+ ', '✓ ') : chip.dataset.l;
       pct = Math.max(50, Math.min(100, pct + (on ? 6 : -6)));
       const p = $('#pfProg'); if (p) p.style.width = pct + '%'; const pe = $('[data-pct]', phone); if (pe) countUp(pe, pct, 600); return; }
-    if (T.closest('#newMomentBtn')) {
-      const [t, mm, img] = NEW[nm++ % NEW.length];
-      const el = document.createElement('div'); el.className = 's-card';
-      el.innerHTML = `<img class="thumb" src="${U(img)}" alt="${t}"><div><div class="t">${t}</div><div class="m">${mm}</div><span class="tag">New</span></div>`;
-      $('#newMoments').appendChild(el);
-      el.animate([{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}], {duration:reduce?1:650,easing:'cubic-bezier(.22,1,.36,1)'});
-      el.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); return; }
     if (T.closest('#walletBtn')) { const b = T.closest('#walletBtn'); b.textContent = 'Added ✓'; setTimeout(() => b.textContent = 'Add to Wallet', 2000); return; }
     const rw = T.closest('#rwList button.s-card'); if (rw) { openDetail(+rw.dataset.k); return; }
     const lk = T.closest('#rwList .s-card.locked'); if (lk) { shake(lk); toast('Reserved for the next tier'); return; }
@@ -1270,14 +1376,15 @@ if (!reduce && par) {
   /* ----- guide + hint follow the phone ----- */
   const HINTS = {
     join:'Tap <b>Create account</b> to continue', profile:'Tap the <b>+</b> chips to complete the profile',
-    home:'Tap the card or a Moment', moments:'Tap a <b>Moment</b> to personalise the rewards',
-    card:'The member QR card, ready for the wallet', rewards:'Try the filters, then open a reward', detail:'<b>Redeem</b> to spend points'
+    home:'Tap the card or a Moment', moments:'Tap a <b>Moment</b>, or <b>+ New Moment</b> for the full menu',
+    card:'The member QR card, ready for the wallet', rewards:'Try the filters, then open a reward', detail:'<b>Redeem</b> to spend points',
+    discover:'Same places as the website. Tap one to book', place:'Booking opens on the partner\'s own site'
   };
   const hint = $('#appHint'), guide = $$('#guide button');
   phone.addEventListener('screen', e => {
     const name = e.detail.replace('screen-', '');
     if (name === 'profile') { const p = $('#pfProg'); if (p) { p.style.width = '0'; setTimeout(() => p.style.width = pct + '%', 350); } }
-    const step = name === 'detail' ? 'rewards' : name;
+    const step = name === 'detail' ? 'rewards' : name === 'place' ? 'discover' : name;
     guide.forEach(b => b.classList.toggle('on', b.dataset.go === step));
     if (hint) hint.innerHTML = HINTS[name] || '';
   });
